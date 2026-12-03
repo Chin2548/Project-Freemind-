@@ -50,3 +50,20 @@ export async function getReservationsAdmin(): Promise<Reservation[]> {
   if (!data) return [];
   return (data as ReservationRow[]).map(mapRow);
 }
+
+/** Admin-only: how many reservations are still waiting on a decision, for the sidebar badge. */
+export async function getPendingReservationsCount(): Promise<number> {
+  if (!isSupabaseConfigured) return 0;
+
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("reservations")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "pending");
+
+  if (error) {
+    console.error("getPendingReservationsCount error:", error);
+    return 0;
+  }
+  return count ?? 0;
+}

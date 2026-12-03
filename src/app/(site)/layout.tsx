@@ -1,4 +1,5 @@
 import { getSiteSettings } from "@/lib/data/settings";
+import { AgeGate } from "@/components/AgeGate";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
@@ -10,6 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="relative">
+      <AgeGate />
       <CustomCursor />
       <Navbar />
       <main>{children}</main>

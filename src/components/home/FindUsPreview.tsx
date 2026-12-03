@@ -19,7 +19,7 @@ export function FindUsPreview({
             <SectionLabel>{content.findusLabel}</SectionLabel>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
-            <h2 className="mt-6 font-serif text-4xl leading-[1.05] text-ivory md:text-5xl">
+            <h2 className="mt-6 font-sans text-4xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-5xl">
               {content.findusHeadline}
             </h2>
           </RevealOnScroll>
@@ -37,7 +37,7 @@ export function FindUsPreview({
 
         <div className="md:col-span-6 md:col-start-7">
           <ImageReveal
-            src="/images/photos/cocktail-old-fashioned-light.jpg"
+            src={content.findusImageUrl}
             alt="Entrance to Freemind BKK at night"
             className="aspect-[4/5] w-full"
           />

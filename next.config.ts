@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
     // for "any image URL just works," which matters more here.
     unoptimized: true,
   },
+  // Lets the dev server's JS/CSS/HMR assets load when the site is opened
+  // from another device on the LAN (e.g. a phone hitting this Mac's IP)
+  // instead of localhost — otherwise Next.js blocks those cross-origin
+  // dev requests by default and the page renders blank.
+  allowedDevOrigins: ["192.168.1.41", "192.168.1.42", "192.168.1.124", "192.168.1.143"],
+  experimental: {
+    // Default is 1MB, which rejects most photos straight from a phone
+    // camera (the Media uploader posts the file through a Server Action).
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
 };
 
 export default nextConfig;

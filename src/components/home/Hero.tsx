@@ -31,7 +31,7 @@ export function Hero({ content }: { content: HomepageContent }) {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 font-serif text-[15vw] leading-[0.95] tracking-tight text-ivory sm:text-[10vw] md:text-[7vw] lg:text-[6.5rem]"
+          className="mt-4 font-sans text-[12vw] font-light uppercase leading-[0.95] tracking-wide text-ivory sm:text-[8vw] md:text-[5.5vw] lg:text-[5.5rem]"
         >
           {content.heroHeadline}
         </motion.h1>
@@ -40,15 +40,6 @@ export function Hero({ content }: { content: HomepageContent }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 font-serif text-2xl italic text-cream md:text-3xl"
-        >
-          {content.heroTagline}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 max-w-md font-sans text-sm leading-relaxed text-taupe md:text-base"
         >
           {content.heroSubtext}

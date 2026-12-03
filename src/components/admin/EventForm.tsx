@@ -3,14 +3,22 @@
 import { useActionState } from "react";
 import { FormField, inputClass } from "./FormField";
 import { ImageUrlField } from "./ImageUrlField";
-import { EVENT_CATEGORY_LABELS, type BarEvent, type EventCategory } from "@/lib/types";
+import type { BarEvent, EventCategoryDef } from "@/lib/types";
 
 type FormAction = (
   prevState: { error: string | null },
   formData: FormData
 ) => Promise<{ error: string | null }>;
 
-export function EventForm({ action, event }: { action: FormAction; event?: BarEvent }) {
+export function EventForm({
+  action,
+  event,
+  categories,
+}: {
+  action: FormAction;
+  event?: BarEvent;
+  categories: EventCategoryDef[];
+}) {
   const [state, formAction, pending] = useActionState(action, { error: null });
 
   return (
@@ -47,11 +55,24 @@ export function EventForm({ action, event }: { action: FormAction; event?: BarEv
         </FormField>
       </div>
 
-      <FormField label="Category">
-        <select name="category" defaultValue={event?.category ?? "special-night"} className={inputClass}>
-          {(Object.keys(EVENT_CATEGORY_LABELS) as EventCategory[]).map((c) => (
-            <option key={c} value={c}>
-              {EVENT_CATEGORY_LABELS[c]}
+      <FormField
+        label="Category"
+        hint={
+          categories.length === 0
+            ? "No categories yet — add one in Events → Categories first."
+            : undefined
+        }
+      >
+        <select
+          name="category"
+          defaultValue={event?.category ?? categories[0]?.id}
+          disabled={categories.length === 0}
+          className={inputClass}
+        >
+          {categories.length === 0 && <option value="">—</option>}
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label}
             </option>
           ))}
         </select>
@@ -105,11 +126,11 @@ export function EventForm({ action, event }: { action: FormAction; event?: BarEv
         </label>
       </div>
 
-      {state.error && <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>}
+      {state.error && <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>}
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || categories.length === 0}
         className="mt-2 w-fit border border-brass/60 px-6 py-3 font-sans text-xs uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-brass/10 disabled:opacity-50"
       >
         {pending ? "Saving…" : "Save"}

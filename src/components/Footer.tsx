@@ -20,7 +20,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-10 md:py-24">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-4 md:gap-8">
           <div>
-            <p className="font-serif text-2xl tracking-[0.1em] text-ivory">
+            <p className="font-sans text-2xl tracking-[0.1em] text-ivory">
               FREEMIND <span className="text-brass">BKK</span>
             </p>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.24em] text-taupe">

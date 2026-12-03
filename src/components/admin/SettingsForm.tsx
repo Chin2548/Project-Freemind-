@@ -87,7 +87,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
               <button
                 type="button"
                 onClick={() => setHours((h) => h.filter((_, idx) => idx !== i))}
-                className="shrink-0 self-start px-2 py-2 font-sans text-xs text-taupe transition-colors hover:text-[#d98b85] sm:self-auto"
+                className="shrink-0 self-start px-2 py-2 font-sans text-xs text-taupe transition-colors hover:text-[#a5433a] sm:self-auto"
               >
                 Remove
               </button>
@@ -103,7 +103,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         </button>
       </div>
 
-      {state.error && <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>}
+      {state.error && <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>}
       {state.success && (
         <p className="font-sans text-xs text-brass">Settings saved.</p>
       )}

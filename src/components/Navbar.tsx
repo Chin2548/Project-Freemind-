@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -44,7 +45,10 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled
+          // /reserve and /events use a light page background, so the navbar
+          // needs its solid dark backdrop from the very top — otherwise its
+          // light text has nothing dark to sit on.
+          scrolled || pathname === "/reserve" || pathname.startsWith("/events")
             ? "border-b border-walnut/60 bg-obsidian/85 backdrop-blur-sm"
             : "border-b border-transparent bg-transparent"
         )}
@@ -53,8 +57,9 @@ export function Navbar() {
           <Link
             href="/"
             data-cursor="explore"
-            className="font-serif text-lg tracking-[0.14em] text-ivory"
+            className="flex items-center gap-2.5 font-sans text-lg tracking-[0.14em] text-ivory"
           >
+            <Image src="/images/freemind-mark.png" alt="" width={24} height={33} className="h-8 w-auto" />
             FREEMIND <span className="text-brass">BKK</span>
           </Link>
 
@@ -98,7 +103,8 @@ export function Navbar() {
             className="fixed inset-0 z-[60] flex flex-col justify-between bg-obsidian px-6 py-6 md:hidden"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif text-lg tracking-[0.14em] text-ivory">
+              <span className="flex items-center gap-2.5 font-sans text-lg tracking-[0.14em] text-ivory">
+                <Image src="/images/freemind-mark.png" alt="" width={24} height={33} className="h-8 w-auto" />
                 FREEMIND <span className="text-brass">BKK</span>
               </span>
               <button

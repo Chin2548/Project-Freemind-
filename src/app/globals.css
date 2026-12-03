@@ -28,8 +28,13 @@
   --color-brass: var(--color-brass);
   --color-oxblood: var(--color-oxblood);
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Inter", -apple-system, sans-serif;
+  /* Helvetica isn't a web font that can be self-hosted (no free/open
+     license), so this relies on the OS copy — present on Mac/iOS — and
+     falls back to the metric-compatible Arial everywhere else. */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* The site no longer uses a serif display face; this alias keeps every
+     existing `font-serif` class working without touching each usage. */
+  --font-serif: var(--font-sans);
 
   --animate-fade-up: fade-up 1s var(--ease-reveal) forwards;
   --animate-fade-in: fade-in 1.2s var(--ease-reveal) forwards;
@@ -103,6 +108,21 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Light, cream-toned palette used by the admin area and the menu pages; the rest of the public site keeps the dark tokens */
+.admin-theme,
+.light-theme {
+  --color-obsidian: #faf7f2;
+  --color-chocolate: #f2ece2;
+  --color-espresso: #ebe3d5;
+  --color-walnut: #d9cdb9;
+  --color-cognac: #8b6b4a;
+  --color-taupe: #6f6154;
+  --color-cream: #2b201a;
+  --color-ivory: #140e0a;
+  --color-brass: #8a6a3c;
+  --color-oxblood: #f6e6e2;
 }
 
 /* Focus visibility, kept quiet and on-brand */

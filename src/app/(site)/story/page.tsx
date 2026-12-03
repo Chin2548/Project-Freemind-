@@ -21,10 +21,12 @@ export default async function StoryPage() {
           </p>
         </RevealOnScroll>
         <RevealOnScroll delay={0.1}>
-          <h1 className="mx-auto mt-8 max-w-3xl font-serif text-4xl leading-[1.15] text-ivory md:text-6xl">
+          <h1 className="mx-auto mt-8 max-w-3xl font-sans text-4xl font-light uppercase leading-[1.15] tracking-wide text-ivory md:text-6xl">
             {content.headlineLine1}
             <br />
-            <span className="italic text-taupe">{content.headlineLine2}</span>
+            <span className="font-serif text-2xl normal-case italic tracking-normal text-taupe md:text-4xl">
+              {content.headlineLine2}
+            </span>
           </h1>
         </RevealOnScroll>
       </div>

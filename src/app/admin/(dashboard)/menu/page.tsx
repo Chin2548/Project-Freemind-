@@ -4,6 +4,7 @@ import { getAllMenuItemsAdmin } from "@/lib/data/menu";
 import { getMenuCategories } from "@/lib/data/categories";
 import { deleteMenuItem } from "@/lib/data/menu-actions";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { CocktailGlyph } from "@/components/menu/CocktailGlyph";
 import { formatPrice } from "@/lib/utils";
 
 export default async function AdminMenuPage() {
@@ -41,9 +42,11 @@ export default async function AdminMenuPage() {
         )}
         {items.map((item) => (
           <div key={item.id} className="flex items-center gap-4 py-4">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden border border-walnut bg-espresso">
-              {item.imageUrl && (
+            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border border-walnut bg-espresso">
+              {item.imageUrl ? (
                 <Image src={item.imageUrl} alt="" fill unoptimized className="object-cover" />
+              ) : (
+                <CocktailGlyph className="h-6 w-6 text-brass/30" />
               )}
             </div>
             <div className="min-w-0 flex-1">

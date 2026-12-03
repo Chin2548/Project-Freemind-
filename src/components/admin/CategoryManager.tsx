@@ -1,17 +1,38 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
-import {
-  createCategory,
-  deleteCategory,
-  renameCategory,
-  reorderCategories,
-} from "@/lib/data/category-actions";
 import { inputClass } from "./FormField";
-import type { MenuCategoryDef } from "@/lib/types";
 
-export function CategoryManager({ categories }: { categories: MenuCategoryDef[] }) {
-  const [createState, createAction, createPending] = useActionState(createCategory, {
+interface CategoryDef {
+  id: string;
+  label: string;
+  sortOrder: number;
+}
+
+interface CreateCategoryState {
+  error: string | null;
+  category?: CategoryDef;
+}
+
+export function CategoryManager({
+  categories,
+  createAction: createActionProp,
+  renameAction,
+  deleteAction,
+  reorderAction,
+  addPlaceholder = "e.g. Mocktails",
+}: {
+  categories: CategoryDef[];
+  createAction: (
+    prevState: CreateCategoryState,
+    formData: FormData
+  ) => Promise<CreateCategoryState>;
+  renameAction: (id: string, label: string) => void | Promise<void>;
+  deleteAction: (id: string) => Promise<{ error: string | null }>;
+  reorderAction: (orderedIds: string[]) => void | Promise<void>;
+  addPlaceholder?: string;
+}) {
+  const [createState, createAction, createPending] = useActionState(createActionProp, {
     error: null,
   });
   const [list, setList] = useState(categories);
@@ -34,7 +55,7 @@ export function CategoryManager({ categories }: { categories: MenuCategoryDef[] 
     [next[index], next[target]] = [next[target], next[index]];
     setList(next);
     startTransition(() => {
-      reorderCategories(next.map((c) => c.id));
+      reorderAction(next.map((c) => c.id));
     });
   };
 
@@ -44,13 +65,13 @@ export function CategoryManager({ categories }: { categories: MenuCategoryDef[] 
 
   const handleRenameCommit = (id: string, label: string) => {
     startTransition(() => {
-      renameCategory(id, label);
+      renameAction(id, label);
     });
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this category? This can't be undone.")) return;
-    const result = await deleteCategory(id);
+    const result = await deleteAction(id);
     if (result.error) {
       setDeleteError((prev) => ({ ...prev, [id]: result.error! }));
     } else {
@@ -105,13 +126,13 @@ export function CategoryManager({ categories }: { categories: MenuCategoryDef[] 
                 <button
                   type="button"
                   onClick={() => handleDelete(cat.id)}
-                  className="shrink-0 font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-[#d98b85]"
+                  className="shrink-0 font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-[#a5433a]"
                 >
                   Delete
                 </button>
               </div>
               {deleteError[cat.id] && (
-                <p className="pl-9 font-sans text-xs text-[#d98b85]">{deleteError[cat.id]}</p>
+                <p className="pl-9 font-sans text-xs text-[#a5433a]">{deleteError[cat.id]}</p>
               )}
             </div>
           ))}
@@ -125,7 +146,7 @@ export function CategoryManager({ categories }: { categories: MenuCategoryDef[] 
         <form ref={addFormRef} action={createAction} className="mt-4 flex items-start gap-3">
           <input
             name="label"
-            placeholder="e.g. Mocktails"
+            placeholder={addPlaceholder}
             required
             className={inputClass}
           />
@@ -138,7 +159,7 @@ export function CategoryManager({ categories }: { categories: MenuCategoryDef[] 
           </button>
         </form>
         {createState.error && (
-          <p className="mt-2 font-sans text-xs text-[#d98b85]">{createState.error}</p>
+          <p className="mt-2 font-sans text-xs text-[#a5433a]">{createState.error}</p>
         )}
       </div>
     </div>

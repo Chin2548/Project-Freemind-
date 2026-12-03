@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMenuItemById, getMenuItems } from "@/lib/data/menu";
+import { Price } from "@/components/Price";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
-import { formatPrice } from "@/lib/utils";
 
 export async function generateStaticParams() {
   const items = await getMenuItems();
@@ -34,8 +34,14 @@ export default async function CocktailStoryPage({
   const item = await getMenuItemById(id);
   if (!item) notFound();
 
+  const hasDetails =
+    item.ingredients.length > 0 ||
+    !!item.story ||
+    item.flavorProfile.length > 0 ||
+    !!item.recommendedOccasion;
+
   return (
-    <div className="pt-28 pb-24 md:pt-32 md:pb-36">
+    <div className="min-h-screen bg-obsidian pt-28 pb-24 md:pt-32 md:pb-36">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <Link
           href="/menu"
@@ -46,58 +52,87 @@ export default async function CocktailStoryPage({
         </Link>
 
         <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-chocolate">
-              <Image src={item.imageUrl} alt={item.name} fill className="object-cover" priority />
+          {item.imageUrl && (
+            <div className={hasDetails ? "md:col-span-6" : "md:col-span-6 md:col-start-4"}>
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-chocolate">
+                <Image src={item.imageUrl} alt={item.name} fill className="object-cover" priority />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent pt-24">
+                  <div className="flex items-baseline justify-between gap-6 p-6 md:p-8">
+                    <h1 className="font-sans text-4xl font-light uppercase leading-[1.02] tracking-wide text-ivory md:text-5xl">
+                      {item.name}
+                    </h1>
+                    <Price
+                      price={item.price}
+                      currency={item.currency}
+                      className="shrink-0 text-xl text-brass"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="md:col-span-6 md:pt-4">
-            <RevealOnScroll>
-              <p className="font-sans text-xs uppercase tracking-[0.2em] text-taupe">
-                {item.ingredients.join(" / ")}
-              </p>
-              <div className="mt-4 flex items-baseline justify-between gap-6">
-                <h1 className="font-serif text-5xl leading-[1.02] text-ivory md:text-6xl">
-                  {item.name}
-                </h1>
-                <span className="shrink-0 font-sans text-xl text-brass">
-                  {formatPrice(item.price, item.currency)}
-                </span>
-              </div>
-            </RevealOnScroll>
+          {(!item.imageUrl || hasDetails) && (
+            <div className={item.imageUrl ? "md:col-span-6 md:pt-4" : "md:col-span-12"}>
+              {!item.imageUrl && (
+                <div className="mb-10 flex items-baseline justify-between gap-6 border-b border-walnut/40 pb-8">
+                  <h1 className="font-sans text-4xl font-light uppercase leading-[1.02] tracking-wide text-ivory md:text-5xl">
+                    {item.name}
+                  </h1>
+                  <Price
+                    price={item.price}
+                    currency={item.currency}
+                    className="shrink-0 text-xl text-brass"
+                  />
+                </div>
+              )}
 
-            <RevealOnScroll delay={0.1}>
-              <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                The Story
-              </p>
-              <p className="mt-4 font-serif text-lg italic leading-relaxed text-cream md:text-xl">
-                &ldquo;{item.story}&rdquo;
-              </p>
-            </RevealOnScroll>
+              {item.ingredients.length > 0 && (
+                <RevealOnScroll>
+                  <p className="font-sans text-xs uppercase tracking-[0.2em] text-taupe">
+                    {item.ingredients.join(" / ")}
+                  </p>
+                </RevealOnScroll>
+              )}
 
-            <RevealOnScroll delay={0.2}>
-              <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                Flavor Profile
-              </p>
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                {item.flavorProfile.map((f) => (
-                  <span key={f} className="font-sans text-sm text-taupe">
-                    {f}
-                  </span>
-                ))}
-              </div>
-            </RevealOnScroll>
+              {item.story && (
+                <RevealOnScroll delay={0.1}>
+                  <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
+                    The Story
+                  </p>
+                  <p className="mt-4 font-serif text-lg italic leading-relaxed text-cream md:text-xl">
+                    &ldquo;{item.story}&rdquo;
+                  </p>
+                </RevealOnScroll>
+              )}
 
-            <RevealOnScroll delay={0.3}>
-              <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                Best Enjoyed
-              </p>
-              <p className="mt-4 font-serif italic text-cream">
-                &ldquo;{item.recommendedOccasion}&rdquo;
-              </p>
-            </RevealOnScroll>
-          </div>
+              {item.flavorProfile.length > 0 && (
+                <RevealOnScroll delay={0.2}>
+                  <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
+                    Flavor Profile
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                    {item.flavorProfile.map((f) => (
+                      <span key={f} className="font-sans text-sm text-taupe">
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                </RevealOnScroll>
+              )}
+
+              {item.recommendedOccasion && (
+                <RevealOnScroll delay={0.3}>
+                  <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
+                    Best Enjoyed
+                  </p>
+                  <p className="mt-4 font-serif italic text-cream">
+                    &ldquo;{item.recommendedOccasion}&rdquo;
+                  </p>
+                </RevealOnScroll>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

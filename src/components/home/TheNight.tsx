@@ -17,7 +17,7 @@ export function TheNight({ content }: { content: HomepageContent }) {
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-6 text-center md:px-10">
         <RevealOnScroll>
-          <h2 className="font-serif text-[9vw] leading-[1.05] tracking-tight text-ivory sm:text-[6vw] md:text-6xl">
+          <h2 className="font-sans text-[8vw] font-light uppercase leading-[1.05] tracking-wide text-ivory sm:text-[5vw] md:text-5xl">
             {lines.map((line, i) => (
               <span key={i}>
                 {line}

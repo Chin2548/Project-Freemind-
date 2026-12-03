@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { deleteMediaByUrlIfUnused } from "@/lib/data/media-actions";
 import type { MenuCategory } from "@/lib/types";
 
 function parseList(value: FormDataEntryValue | null): string[] {
@@ -69,7 +70,18 @@ export async function updateMenuItem(
 
 export async function deleteMenuItem(id: string) {
   const supabase = await createClient();
+
+  const { data: item } = await supabase
+    .from("menu_items")
+    .select("image_url")
+    .eq("id", id)
+    .maybeSingle();
+
   await supabase.from("menu_items").delete().eq("id", id);
   revalidatePublic();
   revalidatePath("/admin/menu");
+
+  if (item?.image_url) {
+    await deleteMediaByUrlIfUnused(item.image_url);
+  }
 }

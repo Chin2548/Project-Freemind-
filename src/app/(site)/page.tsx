@@ -1,5 +1,6 @@
 import { getFeaturedMenuItems } from "@/lib/data/menu";
 import { getUpcomingEvents } from "@/lib/data/events";
+import { getEventCategories } from "@/lib/data/event-categories";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getHomepageContent } from "@/lib/data/homepage";
 import { EntryScreen } from "@/components/EntryScreen";
@@ -7,7 +8,6 @@ import { Hero } from "@/components/home/Hero";
 import { TheSpace } from "@/components/home/TheSpace";
 import { Philosophy } from "@/components/home/Philosophy";
 import { TheCraft } from "@/components/home/TheCraft";
-import { IngredientJourney } from "@/components/home/IngredientJourney";
 import { SignatureCocktails } from "@/components/home/SignatureCocktails";
 import { WhatsHappening } from "@/components/home/WhatsHappening";
 import { TheNight } from "@/components/home/TheNight";
@@ -15,10 +15,11 @@ import { FindUsPreview } from "@/components/home/FindUsPreview";
 import { ReservationCTA } from "@/components/home/ReservationCTA";
 
 export default async function HomePage() {
-  const [settings, featured, events, content] = await Promise.all([
+  const [settings, featured, events, eventCategories, content] = await Promise.all([
     getSiteSettings(),
     getFeaturedMenuItems(),
     getUpcomingEvents(3),
+    getEventCategories(),
     getHomepageContent(),
   ]);
 
@@ -52,7 +53,6 @@ export default async function HomePage() {
       <TheSpace content={content} />
       <Philosophy content={content} />
       <TheCraft content={content} />
-      <IngredientJourney steps={content.ingredientJourney} />
       <SignatureCocktails
         items={featured}
         label={content.menuSectionLabel}
@@ -60,6 +60,7 @@ export default async function HomePage() {
       />
       <WhatsHappening
         events={events}
+        categories={eventCategories}
         label={content.eventsSectionLabel}
         headline={content.eventsSectionHeadline}
       />

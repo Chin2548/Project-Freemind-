@@ -69,6 +69,47 @@ create index if not exists menu_items_category_idx on public.menu_items (categor
 create index if not exists menu_items_featured_idx on public.menu_items (featured);
 
 -- ─────────────────────────────────────────────────────────────────────────
+-- event_categories — the filter tabs shown on the Events page, managed from
+-- Admin → Events → Categories. `id` is a slug generated from the label at
+-- creation and is what events.category stores; it never changes even
+-- if the label is renamed later.
+-- ─────────────────────────────────────────────────────────────────────────
+create table if not exists public.event_categories (
+  id text primary key,
+  label text not null,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+insert into public.event_categories (id, label, sort_order) values
+  ('live-music', 'Live Music', 0),
+  ('dj-night', 'DJ Night', 1),
+  ('guest-bartender', 'Guest Bartender', 2),
+  ('tasting', 'Tasting', 3),
+  ('special-night', 'Special Night', 4),
+  ('collaboration', 'Collaboration', 5)
+on conflict (id) do nothing;
+
+alter table public.event_categories enable row level security;
+
+drop policy if exists "public can read event categories" on public.event_categories;
+create policy "public can read event categories" on public.event_categories
+  for select to anon using (true);
+
+drop policy if exists "authenticated can read event categories" on public.event_categories;
+create policy "authenticated can read event categories" on public.event_categories
+  for select to authenticated using (true);
+
+drop policy if exists "authenticated can write event categories" on public.event_categories;
+create policy "authenticated can write event categories" on public.event_categories
+  for all to authenticated using (true) with check (true);
+
+drop trigger if exists set_updated_at on public.event_categories;
+create trigger set_updated_at before update on public.event_categories
+  for each row execute function public.set_updated_at();
+
+-- ─────────────────────────────────────────────────────────────────────────
 -- events
 -- ─────────────────────────────────────────────────────────────────────────
 create table if not exists public.events (
@@ -77,9 +118,7 @@ create table if not exists public.events (
   date date not null,
   start_time time not null,
   end_time time not null,
-  category text not null check (
-    category in ('live-music', 'dj-night', 'guest-bartender', 'tasting', 'special-night', 'collaboration')
-  ),
+  category text not null references public.event_categories (id) on update cascade on delete restrict,
   description text not null default '',
   image_url text not null default '',
   location text not null default '',
@@ -90,8 +129,18 @@ create table if not exists public.events (
   updated_at timestamptz not null default now()
 );
 
+-- Migrates an existing database where `category` was still a fixed check
+-- constraint (pre event_categories table) over to the foreign key above.
+alter table public.events drop constraint if exists events_category_check;
+alter table public.events drop constraint if exists events_category_fkey;
+alter table public.events
+  add constraint events_category_fkey
+  foreign key (category) references public.event_categories (id)
+  on update cascade on delete restrict;
+
 create index if not exists events_date_idx on public.events (date);
 create index if not exists events_published_idx on public.events (published);
+create index if not exists events_category_idx on public.events (category);
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- site_settings (single row)
@@ -213,7 +262,6 @@ create table if not exists public.homepage_content (
   id text primary key default 'default',
   hero_label text not null default 'Bangkok, After Dark',
   hero_headline text not null default 'Freemind BKK',
-  hero_tagline text not null default 'Free your mind.',
   hero_subtext text not null default 'A place for curious minds, slow evenings, and stories worth remembering.',
   hero_image_url text not null default '/images/photos/bar-luxury-empty.jpg',
   space_label text not null default '01 / The Space',
@@ -226,13 +274,6 @@ create table if not exists public.homepage_content (
   craft_headline text not null default 'Every detail has a purpose.',
   craft_body text not null default E'A single ice cube, cut and cooled with intention. A peel, expressed at the right distance. Nothing arrives at your table by accident.',
   craft_image_url text not null default '/images/photos/bartender-station.jpg',
-  ingredient_journey jsonb not null default '[
-    {"label":"Gin","note":"The botanical base.","image":"/images/photos/bartender-station.jpg"},
-    {"label":"Jasmine","note":"A quiet floral note.","image":"/images/photos/bar-glasses-candle.jpg"},
-    {"label":"Bitter Orange","note":"Brightness, held back.","image":"/images/photos/cocktail-orange-peel.jpg"},
-    {"label":"Vermouth","note":"Depth, unhurried.","image":"/images/photos/cocktail-old-fashioned-light.jpg"},
-    {"label":"Midnight Bloom","note":"The result — floral, dry, and quietly complex.","image":"/images/photos/cocktails-trio-dark.jpg"}
-  ]'::jsonb,
   menu_section_label text not null default '03 / The Menu',
   menu_section_headline text not null default 'Drinks for curious minds.',
   events_section_label text not null default '04 / What''s Happening',
@@ -241,6 +282,7 @@ create table if not exists public.homepage_content (
   night_image_url text not null default '/images/photos/cocktails-trio-dark.jpg',
   findus_label text not null default '05 / Find Us',
   findus_headline text not null default 'Find your way to Freemind.',
+  findus_image_url text not null default '/images/photos/cocktail-old-fashioned-light.jpg',
   reserve_headline text not null default 'Your table awaits.',
   reserve_image_url text not null default '/images/photos/cocktail-orange-peel.jpg',
   updated_at timestamptz not null default now()
@@ -318,7 +360,7 @@ create trigger set_updated_at before update on public.story_content
 create table if not exists public.reservations (
   id uuid primary key default gen_random_uuid(),
   name text not null,
-  email text not null,
+  email text not null default '',
   phone text not null,
   party_size integer not null default 2,
   date date not null,
@@ -346,6 +388,21 @@ create policy "authenticated can write reservations" on public.reservations
 drop trigger if exists set_updated_at on public.reservations;
 create trigger set_updated_at before update on public.reservations
   for each row execute function public.set_updated_at();
+
+-- Full old-row data on UPDATE/DELETE, so the admin UI's realtime subscription
+-- can tell (e.g.) "was pending, now confirmed" apart from "was already confirmed".
+alter table public.reservations replica identity full;
+
+-- Lets the admin dashboard subscribe to new/changed reservations live.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'reservations'
+  ) then
+    alter publication supabase_realtime add table public.reservations;
+  end if;
+end $$;
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- After running this file, create your admin login in

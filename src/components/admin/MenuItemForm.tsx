@@ -57,7 +57,7 @@ export function MenuItemForm({
         </FormField>
         <div className="w-24 shrink-0">
           <FormField label="Currency">
-            <input name="currency" defaultValue={item?.currency ?? "$"} className={inputClass} />
+            <input name="currency" defaultValue={item?.currency ?? "฿"} className={inputClass} />
           </FormField>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function MenuItemForm({
         </label>
       </div>
 
-      {state.error && <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>}
+      {state.error && <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>}
 
       <button
         type="submit"

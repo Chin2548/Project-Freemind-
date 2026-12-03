@@ -16,7 +16,7 @@ export function DeleteButton({
     >
       <button
         type="submit"
-        className="font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-[#d98b85]"
+        className="font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-[#a5433a]"
       >
         Delete
       </button>

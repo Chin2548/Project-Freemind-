@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEventById, getEvents } from "@/lib/data/events";
+import { getEventCategories } from "@/lib/data/event-categories";
 import { ReservationButton } from "@/components/ReservationButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
-import { EVENT_CATEGORY_LABELS } from "@/lib/types";
 import { formatEventDate } from "@/lib/utils";
 
 export async function generateStaticParams() {
@@ -30,17 +30,15 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const event = await getEventById(id);
+  const [event, categories] = await Promise.all([getEventById(id), getEventCategories()]);
   if (!event) notFound();
 
+  const categoryLabel = categories.find((c) => c.id === event.category)?.label ?? event.category;
   const d = formatEventDate(event.date);
-  const bookingUrl =
-    event.bookingUrl === "#reserve"
-      ? `/reserve?event=${encodeURIComponent(event.title)}`
-      : event.bookingUrl;
+  const bookingUrl = event.bookingUrl === "#reserve" ? "/reserve" : event.bookingUrl;
 
   return (
-    <div className="pt-28 pb-24 md:pt-32 md:pb-36">
+    <div className="light-theme min-h-screen bg-obsidian pt-28 pb-24 md:pt-32 md:pb-36">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <Link
           href="/events"
@@ -60,9 +58,9 @@ export default async function EventDetailPage({
           <div className="md:col-span-5 md:pt-4">
             <RevealOnScroll>
               <p className="font-sans text-xs uppercase tracking-[0.2em] text-brass">
-                {EVENT_CATEGORY_LABELS[event.category]}
+                {categoryLabel}
               </p>
-              <h1 className="mt-4 font-serif text-4xl leading-[1.05] text-ivory md:text-5xl">
+              <h1 className="mt-4 font-sans text-4xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-5xl">
                 {event.title}
               </h1>
             </RevealOnScroll>

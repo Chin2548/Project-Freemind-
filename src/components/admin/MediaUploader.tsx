@@ -30,7 +30,7 @@ export function MediaUploader() {
       >
         {pending ? "Uploading…" : "Upload"}
       </button>
-      {state.error && <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>}
+      {state.error && <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>}
     </form>
   );
 }

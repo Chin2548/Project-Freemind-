@@ -24,13 +24,13 @@ export interface MenuItem {
   updatedAt: string;
 }
 
-export type EventCategory =
-  | "live-music"
-  | "dj-night"
-  | "guest-bartender"
-  | "tasting"
-  | "special-night"
-  | "collaboration";
+export type EventCategory = string;
+
+export interface EventCategoryDef {
+  id: string;
+  label: string;
+  sortOrder: number;
+}
 
 export interface BarEvent {
   id: string;
@@ -71,17 +71,10 @@ export interface SiteSettings {
   updatedAt: string;
 }
 
-export interface IngredientStep {
-  label: string;
-  note: string;
-  image: string;
-}
-
 export interface HomepageContent {
   id: string;
   heroLabel: string;
   heroHeadline: string;
-  heroTagline: string;
   heroSubtext: string;
   heroImageUrl: string;
   spaceLabel: string;
@@ -94,7 +87,6 @@ export interface HomepageContent {
   craftHeadline: string;
   craftBody: string;
   craftImageUrl: string;
-  ingredientJourney: IngredientStep[];
   menuSectionLabel: string;
   menuSectionHeadline: string;
   eventsSectionLabel: string;
@@ -103,6 +95,7 @@ export interface HomepageContent {
   nightImageUrl: string;
   findusLabel: string;
   findusHeadline: string;
+  findusImageUrl: string;
   reserveHeadline: string;
   reserveImageUrl: string;
   updatedAt: string;
@@ -140,12 +133,3 @@ export interface Reservation {
   createdAt: string;
   updatedAt: string;
 }
-
-export const EVENT_CATEGORY_LABELS: Record<EventCategory, string> = {
-  "live-music": "Live Music",
-  "dj-night": "DJ Night",
-  "guest-bartender": "Guest Bartender",
-  tasting: "Tasting",
-  "special-night": "Special Night",
-  collaboration: "Collaboration",
-};

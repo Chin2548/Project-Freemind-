@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
           </div>
 
           {state.error && (
-            <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>
+            <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>
           )}
 
           <button

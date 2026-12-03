@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 export function EntryScreen() {
   const [visible, setVisible] = useState(true);
@@ -12,7 +13,6 @@ export function EntryScreen() {
       setVisible(false);
       return;
     }
-    document.body.style.overflow = "hidden";
     const timer = setTimeout(() => {
       setVisible(false);
       sessionStorage.setItem("freemind-entered", "1");
@@ -20,11 +20,7 @@ export function EntryScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    if (!visible) {
-      document.body.style.overflow = "";
-    }
-  }, [visible]);
+  useScrollLock(visible);
 
   return (
     <AnimatePresence>
@@ -38,7 +34,7 @@ export function EntryScreen() {
             initial={{ opacity: 0, letterSpacing: "0.1em" }}
             animate={{ opacity: 1, letterSpacing: "0.24em" }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-2xl text-ivory md:text-3xl"
+            className="font-sans text-2xl text-ivory md:text-3xl"
           >
             FREEMIND BKK
           </motion.p>

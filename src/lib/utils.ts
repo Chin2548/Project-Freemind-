@@ -21,5 +21,5 @@ export function formatEventDate(dateStr: string) {
 }
 
 export function formatPrice(price: number, currency: string) {
-  return `${currency}${price}`;
+  return `${price} ${currency}`;
 }

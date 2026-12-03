@@ -16,7 +16,7 @@ const STATUS_LABELS: Record<ReservationStatus, string> = {
 
 const STATUS_COLORS: Record<ReservationStatus, string> = {
   pending: "text-brass",
-  confirmed: "text-[#8fbf8f]",
+  confirmed: "text-[#3f7a4a]",
   cancelled: "text-taupe/70",
 };
 
@@ -59,7 +59,8 @@ export function ReservationsTable({ reservations }: { reservations: Reservation[
               {r.date} · {r.time} · {r.partySize} {r.partySize === 1 ? "guest" : "guests"}
             </p>
             <p className="mt-1 font-sans text-xs text-taupe">
-              {r.phone} · {r.email}
+              {r.phone}
+              {r.email && ` · ${r.email}`}
             </p>
             {r.notes && (
               <p className="mt-2 max-w-md font-sans text-xs italic text-taupe">

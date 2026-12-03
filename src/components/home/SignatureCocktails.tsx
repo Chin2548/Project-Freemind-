@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ImageReveal } from "@/components/ImageReveal";
+import { Price } from "@/components/Price";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SectionLabel } from "@/components/SectionLabel";
-import { formatPrice } from "@/lib/utils";
 import type { MenuItem } from "@/lib/types";
 
 export function SignatureCocktails({
@@ -23,7 +23,7 @@ export function SignatureCocktails({
               <SectionLabel>{label}</SectionLabel>
             </RevealOnScroll>
             <RevealOnScroll delay={0.1}>
-              <h2 className="mt-6 font-serif text-4xl leading-[1.05] text-ivory md:text-5xl">
+              <h2 className="mt-6 font-sans text-4xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-5xl">
                 {headline}
               </h2>
             </RevealOnScroll>
@@ -43,25 +43,37 @@ export function SignatureCocktails({
           {items.slice(0, 3).map((item, i) => (
             <RevealOnScroll key={item.id} delay={0.1 * i}>
               <Link href={`/menu/${item.id}`} data-cursor="read" className="group block">
-                <ImageReveal
-                  src={item.imageUrl}
-                  alt={item.name}
-                  className="aspect-[4/5] w-full"
-                />
-                <div className="mt-5">
-                  <div className="flex items-baseline justify-between gap-4">
+                {item.imageUrl ? (
+                  <>
+                    <ImageReveal
+                      src={item.imageUrl}
+                      alt={item.name}
+                      className="aspect-[4/5] w-full"
+                    />
+                    <div className="mt-5">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="font-serif text-2xl text-ivory">{item.name}</h3>
+                        <Price price={item.price} currency={item.currency} className="text-lg text-brass" />
+                      </div>
+                      <p className="mt-2 font-sans text-xs uppercase tracking-[0.16em] text-taupe">
+                        {item.ingredients.join(" / ")}
+                      </p>
+                      <p className="mt-3 font-serif italic text-sm text-taupe">
+                        {item.description}
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 border border-walnut/40 px-6 text-center transition-colors group-hover:border-brass/40">
                     <h3 className="font-serif text-2xl text-ivory">{item.name}</h3>
-                    <span className="font-sans text-sm text-brass">
-                      {formatPrice(item.price, item.currency)}
-                    </span>
+                    <Price price={item.price} currency={item.currency} className="text-lg text-brass" />
+                    {item.ingredients.length > 0 && (
+                      <p className="font-sans text-xs uppercase tracking-[0.16em] text-taupe">
+                        {item.ingredients.join(" / ")}
+                      </p>
+                    )}
                   </div>
-                  <p className="mt-2 font-sans text-xs uppercase tracking-[0.16em] text-taupe">
-                    {item.ingredients.join(" / ")}
-                  </p>
-                  <p className="mt-3 font-serif italic text-sm text-taupe">
-                    {item.description}
-                  </p>
-                </div>
+                )}
               </Link>
             </RevealOnScroll>
           ))}

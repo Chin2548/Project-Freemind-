@@ -33,7 +33,7 @@ export default async function FindUsPage() {
           </RevealOnScroll>
 
           <RevealOnScroll delay={0.1}>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] text-ivory md:text-6xl">
+            <h1 className="mt-4 font-sans text-5xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-6xl">
               Opening Hours
             </h1>
           </RevealOnScroll>
@@ -77,7 +77,7 @@ export default async function FindUsPage() {
                 </p>
                 <div className="mt-3 space-y-1.5">
                   {settings.openingHours.map((entry) => (
-                    <div key={entry.days} className="flex gap-4">
+                    <div key={entry.days} className="flex items-baseline gap-4">
                       <span className="w-24 font-sans text-xs uppercase tracking-wide text-taupe">
                         {entry.days}
                       </span>

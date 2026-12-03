@@ -21,7 +21,7 @@ export function ReservationCTA({ content }: { content: HomepageContent }) {
           </p>
         </RevealOnScroll>
         <RevealOnScroll delay={0.1}>
-          <h2 className="mt-6 font-serif text-5xl leading-[1.05] text-ivory md:text-7xl">
+          <h2 className="mt-6 font-sans text-5xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-7xl">
             {content.reserveHeadline}
           </h2>
         </RevealOnScroll>

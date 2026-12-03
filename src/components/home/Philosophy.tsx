@@ -8,7 +8,7 @@ export function Philosophy({ content }: { content: HomepageContent }) {
     <section className="relative bg-chocolate py-32 md:py-48">
       <div className="mx-auto max-w-[1600px] px-6 text-center md:px-10">
         <RevealOnScroll>
-          <h2 className="font-serif text-[13vw] leading-[0.98] tracking-tight text-ivory sm:text-[9vw] md:text-[6.5vw]">
+          <h2 className="font-sans text-[11vw] font-light uppercase leading-[0.98] tracking-wide text-ivory sm:text-[8vw] md:text-[5.5vw]">
             {lines.map((line, i) => (
               <span key={i}>
                 {line}

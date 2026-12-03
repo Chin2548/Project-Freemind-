@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { EventCategory } from "@/lib/types";
+import { deleteMediaByUrlIfUnused } from "@/lib/data/media-actions";
 
 function buildPayload(formData: FormData) {
   return {
@@ -11,7 +11,7 @@ function buildPayload(formData: FormData) {
     date: String(formData.get("date") ?? ""),
     start_time: String(formData.get("start_time") ?? "20:00"),
     end_time: String(formData.get("end_time") ?? "23:00"),
-    category: String(formData.get("category") ?? "special-night") as EventCategory,
+    category: String(formData.get("category") ?? ""),
     description: String(formData.get("description") ?? ""),
     image_url: String(formData.get("image_url") ?? ""),
     location: String(formData.get("location") ?? ""),
@@ -33,6 +33,7 @@ export async function createEvent(_prevState: { error: string | null }, formData
 
   if (!payload.title.trim()) return { error: "Title is required." };
   if (!payload.date) return { error: "Date is required." };
+  if (!payload.category) return { error: "Category is required." };
 
   const { error } = await supabase.from("events").insert(payload);
   if (error) return { error: error.message };
@@ -52,6 +53,7 @@ export async function updateEvent(
 
   if (!payload.title.trim()) return { error: "Title is required." };
   if (!payload.date) return { error: "Date is required." };
+  if (!payload.category) return { error: "Category is required." };
 
   const { error } = await supabase.from("events").update(payload).eq("id", id);
   if (error) return { error: error.message };
@@ -63,7 +65,18 @@ export async function updateEvent(
 
 export async function deleteEvent(id: string) {
   const supabase = await createClient();
+
+  const { data: event } = await supabase
+    .from("events")
+    .select("image_url")
+    .eq("id", id)
+    .maybeSingle();
+
   await supabase.from("events").delete().eq("id", id);
   revalidatePublic();
   revalidatePath("/admin/events");
+
+  if (event?.image_url) {
+    await deleteMediaByUrlIfUnused(event.image_url);
+  }
 }

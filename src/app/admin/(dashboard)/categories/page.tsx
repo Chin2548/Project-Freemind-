@@ -1,4 +1,10 @@
 import { getMenuCategories } from "@/lib/data/categories";
+import {
+  createCategory,
+  deleteCategory,
+  renameCategory,
+  reorderCategories,
+} from "@/lib/data/category-actions";
 import { CategoryManager } from "@/components/admin/CategoryManager";
 
 export default async function AdminCategoriesPage() {
@@ -12,7 +18,14 @@ export default async function AdminCategoriesPage() {
         rename in place, or add a new one below.
       </p>
       <div className="mt-10">
-        <CategoryManager categories={categories} />
+        <CategoryManager
+          categories={categories}
+          createAction={createCategory}
+          renameAction={renameCategory}
+          deleteAction={deleteCategory}
+          reorderAction={reorderCategories}
+          addPlaceholder="e.g. Mocktails"
+        />
       </div>
     </div>
   );

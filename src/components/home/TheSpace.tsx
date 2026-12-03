@@ -12,7 +12,7 @@ export function TheSpace({ content }: { content: HomepageContent }) {
             <SectionLabel>{content.spaceLabel}</SectionLabel>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
-            <h2 className="mt-6 font-serif text-4xl leading-[1.05] text-ivory md:text-5xl">
+            <h2 className="mt-6 font-sans text-4xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-5xl">
               {content.spaceHeadline}
             </h2>
           </RevealOnScroll>

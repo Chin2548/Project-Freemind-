@@ -52,7 +52,7 @@ export function StoryForm({ content }: { content: StoryContent }) {
                 <button
                   type="button"
                   onClick={() => setSections((s) => s.filter((_, idx) => idx !== i))}
-                  className="font-sans text-[11px] uppercase tracking-[0.16em] text-taupe transition-colors hover:text-[#d98b85]"
+                  className="font-sans text-[11px] uppercase tracking-[0.16em] text-taupe transition-colors hover:text-[#a5433a]"
                 >
                   Remove
                 </button>
@@ -95,7 +95,7 @@ export function StoryForm({ content }: { content: StoryContent }) {
         </button>
       </div>
 
-      {state.error && <p className="font-sans text-xs text-[#d98b85]">{state.error}</p>}
+      {state.error && <p className="font-sans text-xs text-[#a5433a]">{state.error}</p>}
       {state.success && <p className="font-sans text-xs text-brass">Story page updated.</p>}
 
       <button

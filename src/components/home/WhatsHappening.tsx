@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SectionLabel } from "@/components/SectionLabel";
-import { EVENT_CATEGORY_LABELS } from "@/lib/types";
 import { formatEventDate } from "@/lib/utils";
-import type { BarEvent } from "@/lib/types";
+import type { BarEvent, EventCategoryDef } from "@/lib/types";
 
 export function WhatsHappening({
   events,
+  categories,
   label,
   headline,
 }: {
   events: BarEvent[];
+  categories: EventCategoryDef[];
   label: string;
   headline: string;
 }) {
+  const labelFor = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
   return (
     <section className="relative bg-chocolate py-24 md:py-36">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
@@ -23,7 +25,7 @@ export function WhatsHappening({
               <SectionLabel>{label}</SectionLabel>
             </RevealOnScroll>
             <RevealOnScroll delay={0.1}>
-              <h2 className="mt-6 font-serif text-4xl leading-[1.05] text-ivory md:text-5xl">
+              <h2 className="mt-6 font-sans text-4xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-5xl">
                 {headline}
               </h2>
             </RevealOnScroll>
@@ -54,7 +56,7 @@ export function WhatsHappening({
                   </span>
                   <div>
                     <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-brass">
-                      {EVENT_CATEGORY_LABELS[event.category]}
+                      {labelFor(event.category)}
                     </p>
                     <h3 className="mt-1 font-serif text-xl text-ivory transition-colors group-hover:text-cream md:text-2xl">
                       {event.title}
