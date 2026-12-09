@@ -18,6 +18,9 @@ export default async function MenuPage() {
           The Menu
         </h1>
         <div className="mt-5 h-px w-16 bg-brass" />
+        <p className="mt-6 font-serif text-sm italic text-taupe">
+          All prices are net — inclusive of tax and service charge.
+        </p>
 
         <div className="mt-12">
           <MenuBrowser items={items} categories={categories} />
