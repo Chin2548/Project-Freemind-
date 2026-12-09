@@ -36,8 +36,8 @@ export async function createReservation(
   if (!name || !phone || !date || !time) {
     return { error: "Please fill in your name, phone, date, and time." };
   }
-  if (!/^\d{1,10}$/.test(phone)) {
-    return { error: "Phone number must be digits only, up to 10 numbers." };
+  if (!/^\d{10}$/.test(phone)) {
+    return { error: "Phone number must be exactly 10 digits." };
   }
   if (!Number.isFinite(partySize) || partySize < 1) {
     return { error: "Party size must be at least 1." };

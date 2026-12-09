@@ -189,6 +189,8 @@ export function ReservationForm({
             name="phone"
             type="tel"
             required
+            pattern="\d{10}"
+            title="Enter a 10-digit phone number"
             placeholder="Phone Number"
             onChange={(e) => {
               e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
