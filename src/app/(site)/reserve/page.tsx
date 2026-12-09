@@ -18,7 +18,7 @@ export default async function ReservePage() {
           Get Your Experience
         </p>
         <h1 className="mt-5 whitespace-nowrap text-[7.2vw] font-light uppercase leading-[1.1] tracking-wide text-[#1a1512] sm:text-5xl md:text-6xl">
-          Make a Reservation
+          Request a Reservation
         </h1>
 
         <div className="mt-12">
