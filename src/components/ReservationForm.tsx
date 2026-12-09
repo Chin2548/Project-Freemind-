@@ -16,7 +16,8 @@ const numericBoxClass =
 
 const initialState: ReservationFormState = { error: null };
 
-const PARTY_SIZES = Array.from({ length: 12 }, (_, i) => i + 1);
+const MAX_PARTY_SIZE = 4; // Largest physical table seats 4.
+const PARTY_SIZES = Array.from({ length: MAX_PARTY_SIZE }, (_, i) => i + 1);
 
 interface ReviewData {
   name: string;

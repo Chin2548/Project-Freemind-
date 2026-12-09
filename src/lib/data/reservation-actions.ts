@@ -11,6 +11,9 @@ import type { ReservationStatus } from "@/lib/types";
 // The bar only has this many physical tables, so no more than this many
 // reservations can hold the same date + time slot at once.
 const MAX_TABLES_PER_SLOT = 5;
+// The date picker UI already caps this at 4, but that's only client-side —
+// a direct form submission could still carry a larger number.
+const MAX_PARTY_SIZE = 4;
 
 export interface ReservationFormState {
   error: string | null;
@@ -39,8 +42,8 @@ export async function createReservation(
   if (!/^\d{10}$/.test(phone)) {
     return { error: "Phone number must be exactly 10 digits." };
   }
-  if (!Number.isFinite(partySize) || partySize < 1) {
-    return { error: "Party size must be at least 1." };
+  if (!Number.isFinite(partySize) || partySize < 1 || partySize > MAX_PARTY_SIZE) {
+    return { error: `Party size must be between 1 and ${MAX_PARTY_SIZE}.` };
   }
   // The date picker UI already clamps to today, but that's only client-side
   // — a direct form submission could still carry a past date.
