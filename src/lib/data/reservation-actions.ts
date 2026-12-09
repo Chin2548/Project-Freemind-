@@ -93,6 +93,28 @@ export async function createReservation(
   return { error: null, success: true };
 }
 
+/**
+ * Public-facing table availability for a date + time, shown on the
+ * reservation form. Counts only `confirmed` reservations (not `pending`
+ * ones still awaiting a call back) against the bar's 5 physical tables, so
+ * it needs the admin client the same way the overbooking check above does —
+ * public visitors have no read access to the reservations table.
+ */
+export async function getAvailableTables(date: string, time: string): Promise<number> {
+  if (!isSupabaseConfigured || !date || !time) return MAX_TABLES_PER_SLOT;
+
+  const admin = createAdminClient();
+  const { count, error } = await admin
+    .from("reservations")
+    .select("id", { count: "exact", head: true })
+    .eq("date", date)
+    .eq("time", time)
+    .eq("status", "confirmed");
+
+  if (error) return MAX_TABLES_PER_SLOT;
+  return Math.max(0, MAX_TABLES_PER_SLOT - (count ?? 0));
+}
+
 export async function updateReservationStatus(id: string, status: ReservationStatus) {
   const supabase = await createClient();
   await supabase.from("reservations").update({ status }).eq("id", id);

@@ -1,7 +1,11 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { createReservation, type ReservationFormState } from "@/lib/data/reservation-actions";
+import {
+  createReservation,
+  getAvailableTables,
+  type ReservationFormState,
+} from "@/lib/data/reservation-actions";
 import { getBusinessHours } from "@/lib/business-hours";
 import { RollingDatePicker } from "@/components/RollingDatePicker";
 import { RollingTimePicker } from "@/components/RollingTimePicker";
@@ -18,6 +22,7 @@ const initialState: ReservationFormState = { error: null };
 
 const MAX_PARTY_SIZE = 4; // Largest physical table seats 4.
 const PARTY_SIZES = Array.from({ length: MAX_PARTY_SIZE }, (_, i) => i + 1);
+const TOTAL_TABLES = 5; // Keep in sync with MAX_TABLES_PER_SLOT in reservation-actions.ts.
 
 interface ReviewData {
   name: string;
@@ -110,7 +115,19 @@ export function ReservationForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [review, setReview] = useState<ReviewData | null>(null);
   const [selectedDate, setSelectedDate] = useState(today);
+  const [selectedTime, setSelectedTime] = useState("19:00");
+  const [availableTables, setAvailableTables] = useState<number | null>(null);
   const businessHours = getBusinessHours(selectedDate, openingHours);
+
+  useEffect(() => {
+    let cancelled = false;
+    getAvailableTables(selectedDate, selectedTime).then((count) => {
+      if (!cancelled) setAvailableTables(count);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedDate, selectedTime]);
 
   const handleReviewClick = () => {
     const form = formRef.current;
@@ -165,7 +182,30 @@ export function ReservationForm({
           defaultTime="19:00"
           minTime={businessHours.open}
           maxTime={businessHours.close}
+          onChange={setSelectedTime}
         />
+      </div>
+
+      <div className="flex w-full items-center gap-3">
+        <div className="flex shrink-0 gap-1.5">
+          {Array.from({ length: TOTAL_TABLES }).map((_, i) => (
+            <span
+              key={i}
+              className={`h-2 w-2 rounded-full transition-colors ${
+                availableTables !== null && i < availableTables
+                  ? "bg-[#b4976a]"
+                  : "bg-[#c9beac]/50"
+              }`}
+            />
+          ))}
+        </div>
+        <p className="font-sans text-xs text-[#6b6055]">
+          {availableTables === null
+            ? "Checking table availability…"
+            : availableTables > 0
+              ? `${availableTables} of ${TOTAL_TABLES} tables confirmed available at this time`
+              : "No tables confirmed yet at this time — send a request and we'll reach out"}
+        </p>
       </div>
 
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">

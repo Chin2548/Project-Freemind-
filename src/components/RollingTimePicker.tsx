@@ -19,6 +19,7 @@ export function RollingTimePicker({
   defaultTime = "19:00",
   minTime = "00:00",
   maxTime = "23:55",
+  onChange,
 }: {
   name: string;
   // Both in 24h "HH:MM" — Thai convention, no AM/PM.
@@ -27,6 +28,7 @@ export function RollingTimePicker({
   // hours for whatever date is currently picked).
   minTime?: string;
   maxTime?: string;
+  onChange?: (value: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -103,6 +105,11 @@ export function RollingTimePicker({
   const minuteIdx = Math.max(0, minutes.indexOf(minute));
 
   const value24 = `${pad2(hour)}:${pad2(minute)}`;
+
+  useEffect(() => {
+    onChange?.(value24);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value24]);
 
   return (
     <div ref={rootRef} className="relative">
