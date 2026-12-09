@@ -6,6 +6,10 @@ export interface MenuCategoryDef {
   sortOrder: number;
 }
 
+export interface AdminMenuCategoryDef extends MenuCategoryDef {
+  labelTh: string;
+}
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -24,12 +28,25 @@ export interface MenuItem {
   updatedAt: string;
 }
 
+export interface AdminMenuItem extends MenuItem {
+  nameTh: string;
+  ingredientsTh: string[];
+  descriptionTh: string;
+  storyTh: string;
+  flavorProfileTh: string[];
+  recommendedOccasionTh: string;
+}
+
 export type EventCategory = string;
 
 export interface EventCategoryDef {
   id: string;
   label: string;
   sortOrder: number;
+}
+
+export interface AdminEventCategoryDef extends EventCategoryDef {
+  labelTh: string;
 }
 
 export interface BarEvent {
@@ -49,9 +66,17 @@ export interface BarEvent {
   updatedAt: string;
 }
 
+export interface AdminBarEvent extends BarEvent {
+  titleTh: string;
+  descriptionTh: string;
+  locationTh: string;
+}
+
 export interface OpeningHoursEntry {
   days: string;
   hours: string;
+  daysTh?: string;
+  hoursTh?: string;
 }
 
 export interface SiteSettings {
@@ -69,6 +94,12 @@ export interface SiteSettings {
   openingHours: OpeningHoursEntry[];
   findUsImageUrl: string;
   updatedAt: string;
+}
+
+export interface AdminSiteSettings extends SiteSettings {
+  barNameTh: string;
+  taglineTh: string;
+  addressTh: string;
 }
 
 export interface HomepageContent {
@@ -101,12 +132,37 @@ export interface HomepageContent {
   updatedAt: string;
 }
 
+export interface AdminHomepageContent extends HomepageContent {
+  heroLabelTh: string;
+  heroHeadlineTh: string;
+  heroSubtextTh: string;
+  spaceLabelTh: string;
+  spaceHeadlineTh: string;
+  spaceBodyTh: string;
+  philosophyHeadlineTh: string;
+  philosophySubtextTh: string;
+  craftLabelTh: string;
+  craftHeadlineTh: string;
+  craftBodyTh: string;
+  menuSectionLabelTh: string;
+  menuSectionHeadlineTh: string;
+  eventsSectionLabelTh: string;
+  eventsSectionHeadlineTh: string;
+  nightHeadlineTh: string;
+  findusLabelTh: string;
+  findusHeadlineTh: string;
+  reserveHeadlineTh: string;
+}
+
 export interface StorySectionContent {
   label: string;
   title: string;
   body: string;
   image: string;
   reverse: boolean;
+  labelTh?: string;
+  titleTh?: string;
+  bodyTh?: string;
 }
 
 export interface StoryContent {
@@ -116,6 +172,12 @@ export interface StoryContent {
   headlineLine2: string;
   sections: StorySectionContent[];
   updatedAt: string;
+}
+
+export interface AdminStoryContent extends StoryContent {
+  eyebrowTh: string;
+  headlineLine1Th: string;
+  headlineLine2Th: string;
 }
 
 export type ReservationStatus = "pending" | "confirmed" | "cancelled";

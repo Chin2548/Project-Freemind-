@@ -8,13 +8,16 @@ import { deleteMediaByUrlIfUnused } from "@/lib/data/media-actions";
 function buildPayload(formData: FormData) {
   return {
     title: String(formData.get("title") ?? ""),
+    title_th: String(formData.get("title_th") ?? ""),
     date: String(formData.get("date") ?? ""),
     start_time: String(formData.get("start_time") ?? "20:00"),
     end_time: String(formData.get("end_time") ?? "23:00"),
     category: String(formData.get("category") ?? ""),
     description: String(formData.get("description") ?? ""),
+    description_th: String(formData.get("description_th") ?? ""),
     image_url: String(formData.get("image_url") ?? ""),
     location: String(formData.get("location") ?? ""),
+    location_th: String(formData.get("location_th") ?? ""),
     booking_url: String(formData.get("booking_url") ?? "#reserve"),
     featured: formData.get("featured") === "on",
     published: formData.get("published") === "on",
@@ -31,9 +34,9 @@ export async function createEvent(_prevState: { error: string | null }, formData
   const supabase = await createClient();
   const payload = buildPayload(formData);
 
-  if (!payload.title.trim()) return { error: "Title is required." };
-  if (!payload.date) return { error: "Date is required." };
-  if (!payload.category) return { error: "Category is required." };
+  if (!payload.title.trim()) return { error: "ต้องใส่ชื่ออีเวนต์" };
+  if (!payload.date) return { error: "ต้องใส่วันที่" };
+  if (!payload.category) return { error: "ต้องใส่หมวดหมู่" };
 
   const { error } = await supabase.from("events").insert(payload);
   if (error) return { error: error.message };
@@ -51,9 +54,9 @@ export async function updateEvent(
   const supabase = await createClient();
   const payload = buildPayload(formData);
 
-  if (!payload.title.trim()) return { error: "Title is required." };
-  if (!payload.date) return { error: "Date is required." };
-  if (!payload.category) return { error: "Category is required." };
+  if (!payload.title.trim()) return { error: "ต้องใส่ชื่ออีเวนต์" };
+  if (!payload.date) return { error: "ต้องใส่วันที่" };
+  if (!payload.category) return { error: "ต้องใส่หมวดหมู่" };
 
   const { error } = await supabase.from("events").update(payload).eq("id", id);
   if (error) return { error: error.message };

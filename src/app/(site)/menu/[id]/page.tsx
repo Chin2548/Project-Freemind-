@@ -5,9 +5,14 @@ import { notFound } from "next/navigation";
 import { getMenuItemById, getMenuItems } from "@/lib/data/menu";
 import { Price } from "@/components/Price";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { getLocale } from "@/lib/locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 export async function generateStaticParams() {
-  const items = await getMenuItems();
+  // Only ids are needed here, and generateStaticParams runs at build time
+  // with no request/cookies — pass a fixed locale rather than the default
+  // (cookie-reading) one, which would crash the build.
+  const items = await getMenuItems("en");
   return items.map((item) => ({ id: item.id }));
 }
 
@@ -17,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const item = await getMenuItemById(id);
+  const item = await getMenuItemById(id, "en");
   if (!item) return {};
   return {
     title: item.name,
@@ -31,8 +36,9 @@ export default async function CocktailStoryPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const item = await getMenuItemById(id);
+  const [item, locale] = await Promise.all([getMenuItemById(id), getLocale()]);
   if (!item) notFound();
+  const dict = getDictionary(locale);
 
   const hasDetails =
     item.ingredients.length > 0 ||
@@ -48,7 +54,7 @@ export default async function CocktailStoryPage({
           data-cursor="explore"
           className="font-sans text-xs uppercase tracking-[0.24em] text-taupe transition-colors hover:text-ivory"
         >
-          ← Back to the menu
+          {dict.pages.menuDetail.backToMenu}
         </Link>
 
         <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
@@ -98,7 +104,7 @@ export default async function CocktailStoryPage({
               {item.story && (
                 <RevealOnScroll delay={0.1}>
                   <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                    The Story
+                    {dict.pages.menuDetail.theStory}
                   </p>
                   <p className="mt-4 font-serif text-lg italic leading-relaxed text-cream md:text-xl">
                     &ldquo;{item.story}&rdquo;
@@ -109,7 +115,7 @@ export default async function CocktailStoryPage({
               {item.flavorProfile.length > 0 && (
                 <RevealOnScroll delay={0.2}>
                   <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                    Flavor Profile
+                    {dict.pages.menuDetail.flavorProfile}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                     {item.flavorProfile.map((f) => (
@@ -124,7 +130,7 @@ export default async function CocktailStoryPage({
               {item.recommendedOccasion && (
                 <RevealOnScroll delay={0.3}>
                   <p className="mt-10 font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                    Best Enjoyed
+                    {dict.pages.menuDetail.bestEnjoyed}
                   </p>
                   <p className="mt-4 font-serif italic text-cream">
                     &ldquo;{item.recommendedOccasion}&rdquo;

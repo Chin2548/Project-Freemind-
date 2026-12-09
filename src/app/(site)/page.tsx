@@ -3,6 +3,7 @@ import { getUpcomingEvents } from "@/lib/data/events";
 import { getEventCategories } from "@/lib/data/event-categories";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getHomepageContent } from "@/lib/data/homepage";
+import { getLocale } from "@/lib/locale";
 import { EntryScreen } from "@/components/EntryScreen";
 import { Hero } from "@/components/home/Hero";
 import { TheSpace } from "@/components/home/TheSpace";
@@ -15,12 +16,13 @@ import { FindUsPreview } from "@/components/home/FindUsPreview";
 import { ReservationCTA } from "@/components/home/ReservationCTA";
 
 export default async function HomePage() {
-  const [settings, featured, events, eventCategories, content] = await Promise.all([
+  const [settings, featured, events, eventCategories, content, locale] = await Promise.all([
     getSiteSettings(),
     getFeaturedMenuItems(),
     getUpcomingEvents(3),
     getEventCategories(),
     getHomepageContent(),
+    getLocale(),
   ]);
 
   const structuredData = {
@@ -48,25 +50,27 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <EntryScreen />
-      <Hero content={content} />
-      <TheSpace content={content} />
+      <EntryScreen locale={locale} />
+      <Hero content={content} locale={locale} />
+      <TheSpace content={content} locale={locale} />
       <Philosophy content={content} />
-      <TheCraft content={content} />
+      <TheCraft content={content} locale={locale} />
       <SignatureCocktails
         items={featured}
         label={content.menuSectionLabel}
         headline={content.menuSectionHeadline}
+        locale={locale}
       />
       <WhatsHappening
         events={events}
         categories={eventCategories}
         label={content.eventsSectionLabel}
         headline={content.eventsSectionHeadline}
+        locale={locale}
       />
-      <TheNight content={content} />
-      <FindUsPreview settings={settings} content={content} />
-      <ReservationCTA content={content} />
+      <TheNight content={content} locale={locale} />
+      <FindUsPreview settings={settings} content={content} locale={locale} />
+      <ReservationCTA content={content} locale={locale} />
     </>
   );
 }

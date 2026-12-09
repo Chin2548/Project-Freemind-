@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getSiteSettings } from "@/lib/data/settings";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { getLocale, pick } from "@/lib/locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 export const metadata: Metadata = {
   title: "Find Your Way",
@@ -9,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function FindUsPage() {
-  const settings = await getSiteSettings();
+  const [settings, locale] = await Promise.all([getSiteSettings(), getLocale()]);
+  const dict = getDictionary(locale);
   const mapQuery = encodeURIComponent(settings.address);
 
   return (
@@ -18,7 +21,7 @@ export default async function FindUsPage() {
       <section className="relative flex min-h-screen w-full items-end overflow-hidden bg-obsidian pt-24">
         <Image
           src={settings.findUsImageUrl}
-          alt="Freemind BKK at night"
+          alt={dict.pages.findUs.imageAlt}
           fill
           priority
           className="object-cover"
@@ -28,13 +31,13 @@ export default async function FindUsPage() {
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-20 md:px-10 md:pb-28">
           <RevealOnScroll>
             <p className="font-sans text-xs uppercase tracking-[0.32em] text-brass">
-              Bangkok, Thailand
+              {dict.pages.findUs.bangkokThailand}
             </p>
           </RevealOnScroll>
 
           <RevealOnScroll delay={0.1}>
             <h1 className="mt-4 font-sans text-5xl font-light uppercase leading-[1.05] tracking-wide text-ivory md:text-6xl">
-              Opening Hours
+              {dict.pages.findUs.openingHoursHeading}
             </h1>
           </RevealOnScroll>
 
@@ -42,7 +45,7 @@ export default async function FindUsPage() {
             <RevealOnScroll delay={0.15}>
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                  Address
+                  {dict.pages.findUs.address}
                 </p>
                 <p className="mt-3 max-w-[26ch] font-sans text-base font-medium leading-snug text-cream">
                   {settings.address}
@@ -53,7 +56,7 @@ export default async function FindUsPage() {
             <RevealOnScroll delay={0.2}>
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                  Reach Us
+                  {dict.pages.findUs.reachUs}
                 </p>
                 <a
                   href={`tel:${settings.phone.replace(/\s/g, "")}`}
@@ -73,16 +76,16 @@ export default async function FindUsPage() {
             <RevealOnScroll delay={0.25}>
               <div>
                 <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-                  We&apos;re Open
+                  {dict.pages.findUs.open}
                 </p>
                 <div className="mt-3 space-y-1.5">
                   {settings.openingHours.map((entry) => (
                     <div key={entry.days} className="flex items-baseline gap-4">
                       <span className="w-24 font-sans text-xs uppercase tracking-wide text-taupe">
-                        {entry.days}
+                        {pick(entry.days, entry.daysTh, locale)}
                       </span>
                       <span className="font-sans text-base font-medium tabular-nums text-cream">
-                        {entry.hours}
+                        {pick(entry.hours, entry.hoursTh, locale)}
                       </span>
                     </div>
                   ))}
@@ -96,7 +99,7 @@ export default async function FindUsPage() {
                 data-cursor="view"
                 className="inline-flex h-fit items-center border border-brass/60 px-6 py-3 font-sans text-xs uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-brass/10"
               >
-                Open Our Map
+                {dict.pages.findUs.openOurMap}
               </a>
             </RevealOnScroll>
           </div>

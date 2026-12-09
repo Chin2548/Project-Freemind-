@@ -7,15 +7,18 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ReservationButton } from "./ReservationButton";
+import { LocaleToggle } from "./LocaleToggle";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
-const NAV_LINKS = [
-  { href: "/menu", label: "Menu" },
-  { href: "/events", label: "Events" },
-  { href: "/story", label: "Story" },
-  { href: "/find-us", label: "Find Us" },
-];
-
-export function Navbar() {
+export function Navbar({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const NAV_LINKS = [
+    { href: "/menu", label: dict.nav.menu },
+    { href: "/events", label: dict.nav.events },
+    { href: "/story", label: dict.nav.story },
+    { href: "/find-us", label: dict.nav.findUs },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -77,14 +80,15 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <ReservationButton href="/reserve">Reserve</ReservationButton>
+            <ReservationButton href="/reserve">{dict.nav.reserve}</ReservationButton>
+            <LocaleToggle locale={locale} />
           </nav>
 
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
             className="flex flex-col gap-1.5 md:hidden"
-            aria-label="Open menu"
+            aria-label={dict.nav.openMenu}
             aria-expanded={menuOpen}
           >
             <span className="h-px w-6 bg-ivory" />
@@ -110,10 +114,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
+                aria-label={dict.nav.closeMenu}
                 className="font-sans text-[11px] uppercase tracking-[0.24em] text-taupe"
               >
-                Close
+                {dict.nav.close}
               </button>
             </div>
 
@@ -139,10 +143,12 @@ export function Navbar() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center gap-6"
             >
               <ReservationButton href="/reserve">
-                Reserve
+                {dict.nav.reserve}
               </ReservationButton>
+              <LocaleToggle locale={locale} />
             </motion.div>
           </motion.div>
         )}

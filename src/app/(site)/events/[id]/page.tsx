@@ -7,9 +7,14 @@ import { getEventCategories } from "@/lib/data/event-categories";
 import { ReservationButton } from "@/components/ReservationButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { formatEventDate } from "@/lib/utils";
+import { getLocale } from "@/lib/locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
 export async function generateStaticParams() {
-  const events = await getEvents();
+  // Only ids are needed here, and generateStaticParams runs at build time
+  // with no request/cookies — pass a fixed locale rather than the default
+  // (cookie-reading) one, which would crash the build.
+  const events = await getEvents("en");
   return events.map((event) => ({ id: event.id }));
 }
 
@@ -19,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const event = await getEventById(id);
+  const event = await getEventById(id, "en");
   if (!event) return {};
   return { title: event.title, description: event.description };
 }
@@ -30,11 +35,16 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [event, categories] = await Promise.all([getEventById(id), getEventCategories()]);
+  const [event, categories, locale] = await Promise.all([
+    getEventById(id),
+    getEventCategories(),
+    getLocale(),
+  ]);
   if (!event) notFound();
+  const dict = getDictionary(locale);
 
   const categoryLabel = categories.find((c) => c.id === event.category)?.label ?? event.category;
-  const d = formatEventDate(event.date);
+  const d = formatEventDate(event.date, locale);
   const bookingUrl = event.bookingUrl === "#reserve" ? "/reserve" : event.bookingUrl;
 
   return (
@@ -45,7 +55,7 @@ export default async function EventDetailPage({
           data-cursor="explore"
           className="font-sans text-xs uppercase tracking-[0.24em] text-taupe transition-colors hover:text-ivory"
         >
-          ← Back to what&apos;s happening
+          {dict.pages.eventsDetail.backToEvents}
         </Link>
 
         <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
@@ -82,7 +92,7 @@ export default async function EventDetailPage({
             <RevealOnScroll delay={0.3}>
               <div className="mt-10">
                 <ReservationButton href={bookingUrl}>
-                  Reserve Your Table
+                  {dict.pages.eventsDetail.reserveYourTable}
                 </ReservationButton>
               </div>
             </RevealOnScroll>

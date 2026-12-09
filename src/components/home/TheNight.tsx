@@ -1,15 +1,18 @@
 import Image from "next/image";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { HomepageContent } from "@/lib/types";
 
-export function TheNight({ content }: { content: HomepageContent }) {
+export function TheNight({ content, locale }: { content: HomepageContent; locale: Locale }) {
+  const dict = getDictionary(locale);
   const lines = content.nightHeadline.split("\n");
 
   return (
     <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-obsidian py-24">
       <Image
         src={content.nightImageUrl}
-        alt="Dim ambient light in the Freemind BKK bar at night"
+        alt={dict.home.nightImageAlt}
         fill
         className="object-cover"
       />

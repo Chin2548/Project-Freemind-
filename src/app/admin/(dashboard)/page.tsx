@@ -14,14 +14,14 @@ export default async function AdminOverviewPage() {
   const upcoming = events.filter((e) => e.date >= todayStr);
   const stats = [
     {
-      label: "Pending Reservations",
+      label: "การจองที่รอยืนยัน",
       value: reservations.filter((r) => r.status === "pending").length,
       href: "/admin/reservations",
     },
-    { label: "Menu Items", value: menuItems.length, href: "/admin/menu" },
-    { label: "Upcoming Events", value: upcoming.length, href: "/admin/events" },
+    { label: "รายการเมนู", value: menuItems.length, href: "/admin/menu" },
+    { label: "อีเวนต์ที่กำลังจะมาถึง", value: upcoming.length, href: "/admin/events" },
     {
-      label: "Featured Events",
+      label: "อีเวนต์แนะนำ",
       value: events.filter((e) => e.featured).length,
       href: "/admin/events",
     },
@@ -29,9 +29,9 @@ export default async function AdminOverviewPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl text-ivory">Overview</h1>
+      <h1 className="font-serif text-3xl text-ivory">ภาพรวม</h1>
       <p className="mt-2 font-sans text-sm text-taupe">
-        A quick look at what&apos;s live on the site.
+        ภาพรวมของสิ่งที่กำลังแสดงอยู่บนเว็บไซต์
       </p>
 
       <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -51,26 +51,26 @@ export default async function AdminOverviewPage() {
 
       <div className="mt-14">
         <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-taupe/70">
-          Quick actions
+          ทางลัด
         </p>
         <div className="mt-3 flex flex-wrap gap-4">
           <Link
             href="/admin/homepage"
             className="border border-brass/60 px-5 py-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-brass/10"
           >
-            Edit Homepage
+            แก้ไขหน้าแรก
           </Link>
           <Link
             href="/admin/menu/new"
             className="border border-brass/60 px-5 py-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-brass/10"
           >
-            + New Menu Item
+            + เพิ่มเมนูใหม่
           </Link>
           <Link
             href="/admin/events/new"
             className="border border-brass/60 px-5 py-3 font-sans text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-brass/10"
           >
-            + New Event
+            + เพิ่มอีเวนต์ใหม่
           </Link>
         </div>
       </div>

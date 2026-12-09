@@ -1,18 +1,20 @@
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/types";
+import { pick, type Locale } from "@/lib/locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
-const NAV_LINKS = [
-  { href: "/menu", label: "Menu" },
-  { href: "/events", label: "Events" },
-  { href: "/story", label: "Story" },
-  { href: "/find-us", label: "Find Us" },
-];
-
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, locale }: { settings: SiteSettings; locale: Locale }) {
+  const dict = getDictionary(locale);
+  const NAV_LINKS = [
+    { href: "/menu", label: dict.nav.menu },
+    { href: "/events", label: dict.nav.events },
+    { href: "/story", label: dict.nav.story },
+    { href: "/find-us", label: dict.nav.findUs },
+  ];
   const socials = [
-    { href: settings.instagramUrl, label: "Instagram" },
-    { href: settings.facebookUrl, label: "Facebook" },
-    { href: settings.tiktokUrl, label: "TikTok" },
+    { href: settings.instagramUrl, label: dict.footer.instagram },
+    { href: settings.facebookUrl, label: dict.footer.facebook },
+    { href: settings.tiktokUrl, label: dict.footer.tiktok },
   ].filter((s) => s.href);
 
   return (
@@ -24,13 +26,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               FREEMIND <span className="text-brass">BKK</span>
             </p>
             <p className="mt-3 font-sans text-xs uppercase tracking-[0.24em] text-taupe">
-              Free your mind.
+              {dict.footer.tagline}
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
             <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-              Explore
+              {dict.footer.explore}
             </p>
             {NAV_LINKS.map((link) => (
               <Link
@@ -45,7 +47,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
           <div className="flex flex-col gap-3">
             <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-              Connect
+              {dict.footer.connect}
             </p>
             {socials.map((s) => (
               <a
@@ -74,12 +76,12 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
           <div className="flex flex-col gap-3">
             <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-brass">
-              Opening Hours
+              {dict.footer.openingHours}
             </p>
             {settings.openingHours.map((entry) => (
               <div key={entry.days} className="font-sans text-sm text-taupe">
-                <span>{entry.days}</span>
-                <span className="ml-2 text-cream">{entry.hours}</span>
+                <span>{pick(entry.days, entry.daysTh, locale)}</span>
+                <span className="ml-2 text-cream">{pick(entry.hours, entry.hoursTh, locale)}</span>
               </div>
             ))}
           </div>
@@ -87,10 +89,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
         <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-walnut/40 pt-8 md:flex-row md:items-center">
           <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-taupe/70">
-            © {new Date().getFullYear()} Freemind BKK. All rights reserved.
+            {dict.footer.copyright(new Date().getFullYear())}
           </p>
           <p className="font-serif text-sm italic text-taupe/70">
-            Free your mind.
+            {dict.footer.tagline}
           </p>
         </div>
       </div>

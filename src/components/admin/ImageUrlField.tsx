@@ -7,9 +7,9 @@ import { FormField, inputClass } from "./FormField";
 
 export function ImageUrlField({
   name,
-  label = "Image URL",
+  label = "ลิงก์รูปภาพ",
   defaultValue,
-  hint = "Paste a URL, or upload a photo directly below.",
+  hint = "วางลิงก์รูป หรืออัปโหลดรูปจากด้านล่างนี้ได้เลย",
   value: controlledValue,
   onChange: controlledOnChange,
 }: {
@@ -43,7 +43,7 @@ export function ImageUrlField({
     setUploading(false);
 
     if (result.error || !result.url) {
-      setUploadError(result.error ?? "Upload failed. Try again.");
+      setUploadError(result.error ?? "อัปโหลดไม่สำเร็จ กรุณาลองใหม่");
       return;
     }
     setPreview(result.url);
@@ -65,7 +65,7 @@ export function ImageUrlField({
             />
           ) : (
             <span className="flex h-full w-full items-center justify-center font-sans text-[9px] uppercase tracking-wider text-taupe/60">
-              {uploading ? "Uploading…" : "No image"}
+              {uploading ? "กำลังอัปโหลด…" : "ยังไม่มีรูป"}
             </span>
           )}
         </div>
@@ -85,7 +85,7 @@ export function ImageUrlField({
               disabled={uploading}
               className="font-sans text-[11px] text-taupe file:mr-3 file:border file:border-walnut file:bg-chocolate file:px-3 file:py-1.5 file:font-sans file:text-[10px] file:uppercase file:tracking-[0.16em] file:text-cream disabled:opacity-50"
             />
-            {uploading && <span className="font-sans text-[11px] text-taupe">Uploading…</span>}
+            {uploading && <span className="font-sans text-[11px] text-taupe">กำลังอัปโหลด…</span>}
           </div>
           {uploadError && (
             <p className="mt-1 font-sans text-[11px] text-[#a5433a]">{uploadError}</p>

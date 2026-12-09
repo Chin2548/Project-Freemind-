@@ -8,23 +8,23 @@ import { createClient } from "@/lib/supabase/client";
 
 const GROUPS = [
   {
-    heading: "Content",
+    heading: "เนื้อหา",
     links: [
-      { href: "/admin", label: "Overview", hint: "Quick stats" },
-      { href: "/admin/reservations", label: "Reservations", hint: "Table requests" },
-      { href: "/admin/homepage", label: "Homepage", hint: "Text & images" },
-      { href: "/admin/story", label: "Story Page", hint: "Text & images" },
-      { href: "/admin/menu", label: "Menu", hint: "Drinks & prices" },
-      { href: "/admin/categories", label: "Menu Categories", hint: "Menu tabs" },
-      { href: "/admin/events", label: "Events", hint: "What's on" },
-      { href: "/admin/events/categories", label: "Event Categories", hint: "Event tabs" },
+      { href: "/admin", label: "ภาพรวม", hint: "สถิติโดยย่อ" },
+      { href: "/admin/reservations", label: "การจองโต๊ะ", hint: "คำขอจองโต๊ะ" },
+      { href: "/admin/homepage", label: "หน้าแรก", hint: "ข้อความ & รูปภาพ" },
+      { href: "/admin/story", label: "หน้าเรื่องราว", hint: "ข้อความ & รูปภาพ" },
+      { href: "/admin/menu", label: "เมนู", hint: "เครื่องดื่ม & ราคา" },
+      { href: "/admin/categories", label: "หมวดหมู่เมนู", hint: "แท็บเมนู" },
+      { href: "/admin/events", label: "อีเวนต์", hint: "กิจกรรมที่จัด" },
+      { href: "/admin/events/categories", label: "หมวดหมู่อีเวนต์", hint: "แท็บอีเวนต์" },
     ],
   },
   {
-    heading: "Site",
+    heading: "เว็บไซต์",
     links: [
-      { href: "/admin/media", label: "Media", hint: "Photo uploads" },
-      { href: "/admin/settings", label: "Settings", hint: "Contact & hours" },
+      { href: "/admin/media", label: "รูปภาพ", hint: "ไฟล์ที่อัปโหลด" },
+      { href: "/admin/settings", label: "ตั้งค่า", hint: "ช่องทางติดต่อ & เวลาเปิด" },
     ],
   },
 ];
@@ -210,7 +210,7 @@ export function AdminSidebar({
           FREEMIND <span className="text-brass">BKK</span>
         </Link>
         <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">
-          Admin
+          แอดมิน
         </p>
 
         <nav className="mt-10 flex flex-col gap-8">
@@ -259,14 +259,14 @@ export function AdminSidebar({
           target="_blank"
           className="font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-cream"
         >
-          ← View site
+          ← ดูหน้าเว็บ
         </Link>
         <form action={signOut}>
           <button
             type="submit"
             className="font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-cream"
           >
-            Sign out
+            ออกจากระบบ
           </button>
         </form>
       </div>
@@ -281,13 +281,13 @@ export function AdminSidebar({
               className="block w-72 border border-brass/50 bg-espresso px-4 py-3 shadow-lg transition-colors hover:border-brass"
             >
               <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-brass">
-                New Reservation
+                มีการจองโต๊ะใหม่
               </p>
               <p className="mt-1 font-sans text-sm text-ivory">
-                {toast.name} · {toast.partySize} {toast.partySize === 1 ? "person" : "people"}
+                {toast.name} · {toast.partySize} คน
               </p>
               <p className="font-sans text-xs text-taupe">
-                {toast.date} at {toast.time}
+                {toast.date} เวลา {toast.time}
               </p>
             </Link>
           ))}

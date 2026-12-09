@@ -3,14 +3,17 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ReservationButton } from "@/components/ReservationButton";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { HomepageContent } from "@/lib/types";
 
-export function Hero({ content }: { content: HomepageContent }) {
+export function Hero({ content, locale }: { content: HomepageContent; locale: Locale }) {
+  const dict = getDictionary(locale);
   return (
     <section className="relative flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-obsidian">
       <Image
         src={content.heroImageUrl}
-        alt="Dim, warm-lit interior of Freemind BKK at night"
+        alt={dict.hero.imageAlt}
         fill
         priority
         className="object-cover"
@@ -56,9 +59,9 @@ export function Hero({ content }: { content: HomepageContent }) {
             data-cursor="explore"
             className="font-sans text-xs uppercase tracking-[0.28em] text-ivory underline decoration-brass/60 decoration-1 underline-offset-8 transition-colors hover:text-brass"
           >
-            Enter
+            {dict.hero.enter}
           </a>
-          <ReservationButton href="/reserve">Reserve</ReservationButton>
+          <ReservationButton href="/reserve">{dict.nav.reserve}</ReservationButton>
         </motion.div>
       </div>
 
@@ -69,7 +72,7 @@ export function Hero({ content }: { content: HomepageContent }) {
         className="absolute bottom-8 right-6 z-10 flex flex-col items-center gap-2 md:right-10"
       >
         <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-taupe [writing-mode:vertical-rl]">
-          Scroll
+          {dict.hero.scroll}
         </span>
         <motion.span
           animate={{ y: [0, 8, 0] }}

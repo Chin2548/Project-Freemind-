@@ -5,15 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Price } from "@/components/Price";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { MenuCategoryDef, MenuItem } from "@/lib/types";
 
 export function MenuBrowser({
   items,
   categories,
+  locale,
 }: {
   items: MenuItem[];
   categories: MenuCategoryDef[];
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
   const availableCategories = categories.filter((c) => items.some((item) => item.category === c.id));
 
   const [activeCategory, setActiveCategory] = useState<string>(availableCategories[0]?.id ?? "");
@@ -125,7 +130,7 @@ export function MenuBrowser({
 
       {filtered.length === 0 && (
         <p className="py-12 font-serif italic text-taupe">
-          This category is being reimagined. Check back soon.
+          {dict.menuBrowser.categoryReimagined}
         </p>
       )}
     </div>

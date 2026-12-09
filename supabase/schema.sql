@@ -12,10 +12,13 @@ create extension if not exists "pgcrypto";
 create table if not exists public.menu_categories (
   id text primary key,
   label text not null,
+  label_th text not null default '',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.menu_categories add column if not exists label_th text not null default '';
 
 insert into public.menu_categories (id, label, sort_order) values
   ('signatures', 'Signatures', 0),
@@ -50,20 +53,34 @@ create trigger set_updated_at before update on public.menu_categories
 create table if not exists public.menu_items (
   id uuid primary key default gen_random_uuid(),
   name text not null,
+  name_th text not null default '',
   category text not null references public.menu_categories (id) on update cascade on delete restrict,
   price numeric(10, 2) not null default 0,
   currency text not null default '$',
   image_url text not null default '',
   ingredients text[] not null default '{}',
+  ingredients_th text[] not null default '{}',
   description text not null default '',
+  description_th text not null default '',
   story text not null default '',
+  story_th text not null default '',
   flavor_profile text[] not null default '{}',
+  flavor_profile_th text[] not null default '{}',
   recommended_occasion text not null default '',
+  recommended_occasion_th text not null default '',
   featured boolean not null default false,
   available boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.menu_items
+  add column if not exists name_th text not null default '',
+  add column if not exists description_th text not null default '',
+  add column if not exists story_th text not null default '',
+  add column if not exists recommended_occasion_th text not null default '',
+  add column if not exists ingredients_th text[] not null default '{}',
+  add column if not exists flavor_profile_th text[] not null default '{}';
 
 create index if not exists menu_items_category_idx on public.menu_items (category);
 create index if not exists menu_items_featured_idx on public.menu_items (featured);
@@ -77,10 +94,13 @@ create index if not exists menu_items_featured_idx on public.menu_items (feature
 create table if not exists public.event_categories (
   id text primary key,
   label text not null,
+  label_th text not null default '',
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.event_categories add column if not exists label_th text not null default '';
 
 insert into public.event_categories (id, label, sort_order) values
   ('live-music', 'Live Music', 0),
@@ -115,19 +135,27 @@ create trigger set_updated_at before update on public.event_categories
 create table if not exists public.events (
   id uuid primary key default gen_random_uuid(),
   title text not null,
+  title_th text not null default '',
   date date not null,
   start_time time not null,
   end_time time not null,
   category text not null references public.event_categories (id) on update cascade on delete restrict,
   description text not null default '',
+  description_th text not null default '',
   image_url text not null default '',
   location text not null default '',
+  location_th text not null default '',
   booking_url text not null default '',
   featured boolean not null default false,
   published boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.events
+  add column if not exists title_th text not null default '',
+  add column if not exists description_th text not null default '',
+  add column if not exists location_th text not null default '';
 
 -- Migrates an existing database where `category` was still a fixed check
 -- constraint (pre event_categories table) over to the foreign key above.
@@ -148,10 +176,13 @@ create index if not exists events_category_idx on public.events (category);
 create table if not exists public.site_settings (
   id text primary key default 'default',
   bar_name text not null default 'FREEMIND BKK',
+  bar_name_th text not null default '',
   tagline text not null default 'Free your mind.',
+  tagline_th text not null default '',
   phone text not null default '',
   email text not null default '',
   address text not null default '',
+  address_th text not null default '',
   instagram_url text not null default '',
   facebook_url text not null default '',
   tiktok_url text not null default '',
@@ -165,6 +196,11 @@ create table if not exists public.site_settings (
 insert into public.site_settings (id)
 values ('default')
 on conflict (id) do nothing;
+
+alter table public.site_settings
+  add column if not exists bar_name_th text not null default '',
+  add column if not exists tagline_th text not null default '',
+  add column if not exists address_th text not null default '';
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- updated_at triggers
@@ -261,34 +297,74 @@ create policy "authenticated can manage media" on storage.objects
 create table if not exists public.homepage_content (
   id text primary key default 'default',
   hero_label text not null default 'Bangkok, After Dark',
+  hero_label_th text not null default '',
   hero_headline text not null default 'Freemind BKK',
+  hero_headline_th text not null default '',
   hero_subtext text not null default 'A place for curious minds, slow evenings, and stories worth remembering.',
+  hero_subtext_th text not null default '',
   hero_image_url text not null default '/images/photos/bar-luxury-empty.jpg',
   space_label text not null default '01 / The Space',
+  space_label_th text not null default '',
   space_headline text not null default 'The city gets quieter here.',
+  space_headline_th text not null default '',
   space_body text not null default 'Behind the noise of Bangkok, there is a place designed to slow things down.',
+  space_body_th text not null default '',
   space_image_url text not null default '/images/photos/bar-glasses-candle.jpg',
   philosophy_headline text not null default E'Leave\nthe ordinary\nbehind.',
+  philosophy_headline_th text not null default '',
   philosophy_subtext text not null default 'Freemind is a place to pause, explore, and experience the night differently.',
+  philosophy_subtext_th text not null default '',
   craft_label text not null default '02 / The Craft',
+  craft_label_th text not null default '',
   craft_headline text not null default 'Every detail has a purpose.',
+  craft_headline_th text not null default '',
   craft_body text not null default E'A single ice cube, cut and cooled with intention. A peel, expressed at the right distance. Nothing arrives at your table by accident.',
+  craft_body_th text not null default '',
   craft_image_url text not null default '/images/photos/bartender-station.jpg',
   menu_section_label text not null default '03 / The Menu',
+  menu_section_label_th text not null default '',
   menu_section_headline text not null default 'Drinks for curious minds.',
+  menu_section_headline_th text not null default '',
   events_section_label text not null default '04 / What''s Happening',
+  events_section_label_th text not null default '',
   events_section_headline text not null default 'After dark, on schedule.',
+  events_section_headline_th text not null default '',
   night_headline text not null default E'Come for the drinks.\nStay for the moment.',
+  night_headline_th text not null default '',
   night_image_url text not null default '/images/photos/cocktails-trio-dark.jpg',
   findus_label text not null default '05 / Find Us',
+  findus_label_th text not null default '',
   findus_headline text not null default 'Find your way to Freemind.',
+  findus_headline_th text not null default '',
   findus_image_url text not null default '/images/photos/cocktail-old-fashioned-light.jpg',
   reserve_headline text not null default 'Your table awaits.',
+  reserve_headline_th text not null default '',
   reserve_image_url text not null default '/images/photos/cocktail-orange-peel.jpg',
   updated_at timestamptz not null default now()
 );
 
 insert into public.homepage_content (id) values ('default') on conflict (id) do nothing;
+
+alter table public.homepage_content
+  add column if not exists hero_label_th text not null default '',
+  add column if not exists hero_headline_th text not null default '',
+  add column if not exists hero_subtext_th text not null default '',
+  add column if not exists space_label_th text not null default '',
+  add column if not exists space_headline_th text not null default '',
+  add column if not exists space_body_th text not null default '',
+  add column if not exists philosophy_headline_th text not null default '',
+  add column if not exists philosophy_subtext_th text not null default '',
+  add column if not exists craft_label_th text not null default '',
+  add column if not exists craft_headline_th text not null default '',
+  add column if not exists craft_body_th text not null default '',
+  add column if not exists menu_section_label_th text not null default '',
+  add column if not exists menu_section_headline_th text not null default '',
+  add column if not exists events_section_label_th text not null default '',
+  add column if not exists events_section_headline_th text not null default '',
+  add column if not exists night_headline_th text not null default '',
+  add column if not exists findus_label_th text not null default '',
+  add column if not exists findus_headline_th text not null default '',
+  add column if not exists reserve_headline_th text not null default '';
 
 alter table public.homepage_content enable row level security;
 
@@ -315,13 +391,21 @@ create trigger set_updated_at before update on public.homepage_content
 create table if not exists public.story_content (
   id text primary key default 'default',
   eyebrow text not null default 'The Freemind Story',
+  eyebrow_th text not null default '',
   headline_line1 text not null default 'Some places are built to be seen.',
+  headline_line1_th text not null default '',
   headline_line2 text not null default 'Others are built to be felt.',
+  headline_line2_th text not null default '',
   sections jsonb not null default '[]'::jsonb,
   updated_at timestamptz not null default now()
 );
 
 insert into public.story_content (id) values ('default') on conflict (id) do nothing;
+
+alter table public.story_content
+  add column if not exists eyebrow_th text not null default '',
+  add column if not exists headline_line1_th text not null default '',
+  add column if not exists headline_line2_th text not null default '';
 
 update public.story_content
 set sections = $jj$[

@@ -1,9 +1,12 @@
 import { ImageReveal } from "@/components/ImageReveal";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SectionLabel } from "@/components/SectionLabel";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { HomepageContent } from "@/lib/types";
 
-export function TheSpace({ content }: { content: HomepageContent }) {
+export function TheSpace({ content, locale }: { content: HomepageContent; locale: Locale }) {
+  const dict = getDictionary(locale);
   return (
     <section id="the-space" className="relative bg-obsidian py-24 md:py-36">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 px-6 md:grid-cols-12 md:gap-8 md:px-10">
@@ -26,7 +29,7 @@ export function TheSpace({ content }: { content: HomepageContent }) {
         <div className="md:col-span-6 md:col-start-7">
           <ImageReveal
             src={content.spaceImageUrl}
-            alt="Dark wood interior of Freemind BKK, softly lit"
+            alt={dict.home.spaceImageAlt}
             className="aspect-[4/5] w-full"
           />
         </div>

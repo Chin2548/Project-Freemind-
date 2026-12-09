@@ -1,4 +1,5 @@
 import { getSiteSettings } from "@/lib/data/settings";
+import { getLocale } from "@/lib/locale";
 import { AgeGate } from "@/components/AgeGate";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -7,18 +8,21 @@ import { LiveTime } from "@/components/LiveTime";
 import { SoundToggle } from "@/components/SoundToggle";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings();
+  const [settings, locale] = await Promise.all([getSiteSettings(), getLocale()]);
 
   return (
     <div className="relative">
-      <AgeGate />
+      <AgeGate locale={locale} />
       <CustomCursor />
-      <Navbar />
+      <Navbar locale={locale} />
       <main>{children}</main>
-      <Footer settings={settings} />
+      <Footer settings={settings} locale={locale} />
 
       <div className="pointer-events-none fixed bottom-6 left-6 z-40 hidden items-center gap-4 md:flex">
-        <LiveTime className="pointer-events-auto font-sans text-[10px] uppercase tracking-[0.28em] text-taupe/70" />
+        <LiveTime
+          locale={locale}
+          className="pointer-events-auto font-sans text-[10px] uppercase tracking-[0.28em] text-taupe/70"
+        />
       </div>
       <div className="pointer-events-none fixed bottom-6 right-6 z-40 hidden md:flex">
         <div className="pointer-events-auto">

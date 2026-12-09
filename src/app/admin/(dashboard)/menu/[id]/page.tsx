@@ -12,13 +12,13 @@ export default async function EditMenuItemPage({
   const { id } = await params;
   const [item, categories] = await Promise.all([
     getMenuItemByIdAdmin(id),
-    getMenuCategories(),
+    getMenuCategories("th"),
   ]);
   if (!item) notFound();
 
   return (
     <div>
-      <h1 className="font-serif text-3xl text-ivory">Edit {item.name}</h1>
+      <h1 className="font-serif text-3xl text-ivory">แก้ไข {item.name}</h1>
       <div className="mt-10">
         <MenuItemForm action={updateMenuItem.bind(null, id)} item={item} categories={categories} />
       </div>

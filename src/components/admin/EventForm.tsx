@@ -3,7 +3,8 @@
 import { useActionState } from "react";
 import { FormField, inputClass } from "./FormField";
 import { ImageUrlField } from "./ImageUrlField";
-import type { BarEvent, EventCategoryDef } from "@/lib/types";
+import { LanguageTabs } from "./LanguageTabs";
+import type { AdminBarEvent, EventCategoryDef } from "@/lib/types";
 
 type FormAction = (
   prevState: { error: string | null },
@@ -16,19 +17,28 @@ export function EventForm({
   categories,
 }: {
   action: FormAction;
-  event?: BarEvent;
+  event?: AdminBarEvent;
   categories: EventCategoryDef[];
 }) {
   const [state, formAction, pending] = useActionState(action, { error: null });
 
   return (
     <form action={formAction} className="flex max-w-xl flex-col gap-6">
-      <FormField label="Title">
-        <input name="title" defaultValue={event?.title} required className={inputClass} />
-      </FormField>
+      <LanguageTabs
+        en={
+          <FormField label="ชื่ออีเวนต์ (English)">
+            <input name="title" defaultValue={event?.title} required className={inputClass} />
+          </FormField>
+        }
+        th={
+          <FormField label="ชื่ออีเวนต์ (ไทย)">
+            <input name="title_th" defaultValue={event?.titleTh} className={inputClass} />
+          </FormField>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <FormField label="Date">
+        <FormField label="วันที่">
           <input
             type="date"
             name="date"
@@ -37,7 +47,7 @@ export function EventForm({
             className={inputClass}
           />
         </FormField>
-        <FormField label="Start Time">
+        <FormField label="เวลาเริ่ม">
           <input
             type="time"
             name="start_time"
@@ -45,7 +55,7 @@ export function EventForm({
             className={inputClass}
           />
         </FormField>
-        <FormField label="End Time">
+        <FormField label="เวลาสิ้นสุด">
           <input
             type="time"
             name="end_time"
@@ -56,10 +66,10 @@ export function EventForm({
       </div>
 
       <FormField
-        label="Category"
+        label="หมวดหมู่"
         hint={
           categories.length === 0
-            ? "No categories yet — add one in Events → Categories first."
+            ? "ยังไม่มีหมวดหมู่ — ไปเพิ่มที่ อีเวนต์ → จัดการหมวดหมู่ ก่อน"
             : undefined
         }
       >
@@ -78,26 +88,53 @@ export function EventForm({
         </select>
       </FormField>
 
-      <FormField label="Description">
-        <textarea
-          name="description"
-          defaultValue={event?.description}
-          rows={3}
-          className={inputClass}
-        />
-      </FormField>
+      <LanguageTabs
+        en={
+          <FormField label="คำอธิบาย (English)">
+            <textarea
+              name="description"
+              defaultValue={event?.description}
+              rows={3}
+              className={inputClass}
+            />
+          </FormField>
+        }
+        th={
+          <FormField label="คำอธิบาย (ไทย)">
+            <textarea
+              name="description_th"
+              defaultValue={event?.descriptionTh}
+              rows={3}
+              className={inputClass}
+            />
+          </FormField>
+        }
+      />
 
       <ImageUrlField name="image_url" defaultValue={event?.imageUrl} />
 
-      <FormField label="Location">
-        <input
-          name="location"
-          defaultValue={event?.location ?? "FREEMIND BKK"}
-          className={inputClass}
-        />
-      </FormField>
+      <LanguageTabs
+        en={
+          <FormField label="สถานที่ (English)">
+            <input
+              name="location"
+              defaultValue={event?.location ?? "FREEMIND BKK"}
+              className={inputClass}
+            />
+          </FormField>
+        }
+        th={
+          <FormField label="สถานที่ (ไทย)">
+            <input
+              name="location_th"
+              defaultValue={event?.locationTh}
+              className={inputClass}
+            />
+          </FormField>
+        }
+      />
 
-      <FormField label="Booking URL" hint="Leave as #reserve to use the site-wide reservation link.">
+      <FormField label="ลิงก์จอง" hint="เว้นไว้เป็น #reserve เพื่อใช้ลิงก์จองของเว็บไซต์">
         <input
           name="booking_url"
           defaultValue={event?.bookingUrl ?? "#reserve"}
@@ -113,7 +150,7 @@ export function EventForm({
             defaultChecked={event?.featured}
             className="accent-brass"
           />
-          Featured
+          แนะนำ
         </label>
         <label className="flex items-center gap-2 font-sans text-xs uppercase tracking-[0.18em] text-taupe">
           <input
@@ -122,7 +159,7 @@ export function EventForm({
             defaultChecked={event?.published ?? true}
             className="accent-brass"
           />
-          Published
+          เผยแพร่
         </label>
       </div>
 
@@ -133,7 +170,7 @@ export function EventForm({
         disabled={pending || categories.length === 0}
         className="mt-2 w-fit border border-brass/60 px-6 py-3 font-sans text-xs uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-brass/10 disabled:opacity-50"
       >
-        {pending ? "Saving…" : "Save"}
+        {pending ? "กำลังบันทึก…" : "บันทึก"}
       </button>
     </form>
   );

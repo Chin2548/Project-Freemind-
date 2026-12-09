@@ -8,14 +8,14 @@ export async function signIn(_prevState: { error: string | null }, formData: For
   const password = String(formData.get("password") ?? "");
 
   if (!email || !password) {
-    return { error: "Enter your email and password." };
+    return { error: "กรุณาใส่อีเมลและรหัสผ่าน" };
   }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    return { error: "Those credentials didn't work. Try again." };
+    return { error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่" };
   }
 
   redirect("/admin");

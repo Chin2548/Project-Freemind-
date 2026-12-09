@@ -20,7 +20,7 @@ function revalidatePublic() {
 
 interface CreateCategoryState {
   error: string | null;
-  category?: { id: string; label: string; sortOrder: number };
+  category?: { id: string; label: string; labelTh: string; sortOrder: number };
 }
 
 export async function createCategory(
@@ -28,12 +28,13 @@ export async function createCategory(
   formData: FormData
 ): Promise<CreateCategoryState> {
   const label = String(formData.get("label") ?? "").trim();
-  if (!label) return { error: "Name is required." };
+  const labelTh = String(formData.get("label_th") ?? "").trim();
+  if (!label) return { error: "ต้องใส่ชื่อหมวดหมู่" };
 
   const supabase = await createClient();
 
   const slug = slugify(label);
-  if (!slug) return { error: "That name doesn't make a valid category." };
+  if (!slug) return { error: "ชื่อนี้ไม่สามารถใช้สร้างหมวดหมู่ได้" };
 
   const { count } = await supabase
     .from("menu_categories")
@@ -43,24 +44,31 @@ export async function createCategory(
   const { error } = await supabase.from("menu_categories").insert({
     id: slug,
     label,
+    label_th: labelTh,
     sort_order: sortOrder,
   });
 
   if (error) {
     if (error.code === "23505") {
-      return { error: "A category with a similar name already exists." };
+      return { error: "มีหมวดหมู่ที่ใช้ชื่อคล้ายกันนี้อยู่แล้ว" };
     }
     return { error: error.message };
   }
 
   revalidatePublic();
-  return { error: null, category: { id: slug, label, sortOrder } };
+  return { error: null, category: { id: slug, label, labelTh, sortOrder } };
 }
 
-export async function renameCategory(id: string, label: string) {
-  if (!label.trim()) return;
+export async function renameCategory(
+  id: string,
+  fields: { label: string; labelTh: string }
+) {
+  if (!fields.label.trim()) return;
   const supabase = await createClient();
-  await supabase.from("menu_categories").update({ label: label.trim() }).eq("id", id);
+  await supabase
+    .from("menu_categories")
+    .update({ label: fields.label.trim(), label_th: fields.labelTh.trim() })
+    .eq("id", id);
   revalidatePublic();
 }
 
@@ -76,7 +84,7 @@ export async function deleteCategory(
 
   if (count && count > 0) {
     return {
-      error: `${count} menu item${count === 1 ? "" : "s"} still use this category. Move or delete them first.`,
+      error: `มีเมนู ${count} รายการที่ยังใช้หมวดหมู่นี้อยู่ กรุณาย้ายหรือลบรายการเหล่านั้นก่อน`,
     };
   }
 

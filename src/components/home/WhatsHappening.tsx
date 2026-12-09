@@ -2,6 +2,8 @@ import Link from "next/link";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SectionLabel } from "@/components/SectionLabel";
 import { formatEventDate } from "@/lib/utils";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { BarEvent, EventCategoryDef } from "@/lib/types";
 
 export function WhatsHappening({
@@ -9,12 +11,15 @@ export function WhatsHappening({
   categories,
   label,
   headline,
+  locale,
 }: {
   events: BarEvent[];
   categories: EventCategoryDef[];
   label: string;
   headline: string;
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
   const labelFor = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
   return (
     <section className="relative bg-chocolate py-24 md:py-36">
@@ -36,14 +41,14 @@ export function WhatsHappening({
               data-cursor="explore"
               className="font-sans text-xs uppercase tracking-[0.28em] text-taupe underline decoration-brass/50 decoration-1 underline-offset-8 transition-colors hover:text-ivory"
             >
-              See all events →
+              {dict.home.seeAllEvents}
             </Link>
           </RevealOnScroll>
         </div>
 
         <div className="mt-16 flex flex-col divide-y divide-walnut/50 border-t border-walnut/50">
           {events.slice(0, 3).map((event, i) => {
-            const d = formatEventDate(event.date);
+            const d = formatEventDate(event.date, locale);
             return (
               <RevealOnScroll key={event.id} delay={0.08 * i}>
                 <Link

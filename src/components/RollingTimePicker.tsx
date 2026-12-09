@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { RollingColumn } from "./RollingColumn";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
 const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
 
@@ -20,6 +22,7 @@ export function RollingTimePicker({
   minTime = "00:00",
   maxTime = "23:55",
   onChange,
+  locale,
 }: {
   name: string;
   // Both in 24h "HH:MM" — Thai convention, no AM/PM.
@@ -29,7 +32,9 @@ export function RollingTimePicker({
   minTime?: string;
   maxTime?: string;
   onChange?: (value: string) => void;
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -114,7 +119,7 @@ export function RollingTimePicker({
   return (
     <div ref={rootRef} className="relative">
       <label className="sr-only" htmlFor={`${name}_button`}>
-        Time
+        {dict.datePicker.timeLabel}
       </label>
       <input type="hidden" name={name} value={value24} />
       <button

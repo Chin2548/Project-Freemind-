@@ -9,9 +9,9 @@ import { DeleteButton } from "./DeleteButton";
 import type { Reservation, ReservationStatus } from "@/lib/types";
 
 const STATUS_LABELS: Record<ReservationStatus, string> = {
-  pending: "Pending",
-  confirmed: "Confirmed",
-  cancelled: "Cancelled",
+  pending: "รอยืนยัน",
+  confirmed: "ยืนยันแล้ว",
+  cancelled: "ยกเลิกแล้ว",
 };
 
 const STATUS_COLORS: Record<ReservationStatus, string> = {
@@ -39,7 +39,7 @@ export function ReservationsTable({ reservations }: { reservations: Reservation[
   if (list.length === 0) {
     return (
       <p className="py-8 font-sans text-sm text-taupe">
-        No reservation requests yet.
+        ยังไม่มีคำขอจองโต๊ะ
       </p>
     );
   }
@@ -56,7 +56,7 @@ export function ReservationsTable({ reservations }: { reservations: Reservation[
               </span>
             </div>
             <p className="mt-1 font-sans text-xs text-taupe">
-              {r.date} · {r.time} · {r.partySize} {r.partySize === 1 ? "guest" : "guests"}
+              {r.date} · {r.time} · {r.partySize} คน
             </p>
             <p className="mt-1 font-sans text-xs text-taupe">
               {r.phone}
@@ -83,7 +83,7 @@ export function ReservationsTable({ reservations }: { reservations: Reservation[
             </select>
             <DeleteButton
               action={() => remove(r.id)}
-              confirmMessage="Delete this reservation request?"
+              confirmMessage="ลบคำขอจองโต๊ะนี้?"
             />
           </div>
         </div>

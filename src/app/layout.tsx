@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLocale } from "@/lib/locale";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freemindbkk.com";
@@ -29,9 +30,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Admin routes share this root layout but render fixed Thai chrome
+  // regardless of this cookie — harmless since admin never reads `lang`.
+  const locale = await getLocale();
+
   return (
-    <html lang="en" className="h-full">
+    <html lang={locale} className="h-full">
       <body className="min-h-full flex flex-col bg-obsidian text-cream antialiased">
         {children}
       </body>

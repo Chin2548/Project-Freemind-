@@ -1,4 +1,4 @@
-import { getMenuCategories } from "@/lib/data/categories";
+import { getMenuCategoriesAdmin } from "@/lib/data/categories";
 import {
   createCategory,
   deleteCategory,
@@ -8,14 +8,14 @@ import {
 import { CategoryManager } from "@/components/admin/CategoryManager";
 
 export default async function AdminCategoriesPage() {
-  const categories = await getMenuCategories();
+  const categories = await getMenuCategoriesAdmin();
 
   return (
     <div>
-      <h1 className="font-serif text-3xl text-ivory">Menu Categories</h1>
+      <h1 className="font-serif text-3xl text-ivory">หมวดหมู่เมนู</h1>
       <p className="mt-2 max-w-lg font-sans text-sm text-taupe">
-        The tabs shown on the Menu page, in order. Drag order with the arrows,
-        rename in place, or add a new one below.
+        แท็บที่แสดงบนหน้าเมนู เรียงตามลำดับนี้ ลากลำดับด้วยปุ่มลูกศร
+        แก้ชื่อได้ทันที หรือเพิ่มหมวดหมู่ใหม่ด้านล่าง
       </p>
       <div className="mt-10">
         <CategoryManager
@@ -24,7 +24,7 @@ export default async function AdminCategoriesPage() {
           renameAction={renameCategory}
           deleteAction={deleteCategory}
           reorderAction={reorderCategories}
-          addPlaceholder="e.g. Mocktails"
+          addPlaceholder="เช่น Mocktails"
         />
       </div>
     </div>

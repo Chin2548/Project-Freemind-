@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useScrollLock } from "@/lib/useScrollLock";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
 const MIN_AGE = 20;
 const STORAGE_KEY = "freemind-age-verified";
@@ -31,7 +33,8 @@ function storeVerification() {
   }
 }
 
-export function AgeGate() {
+export function AgeGate({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const [visible, setVisible] = useState(false);
   const [declined, setDeclined] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -92,7 +95,7 @@ export function AgeGate() {
           >
             {declined ? (
               <p className="font-sans text-sm leading-relaxed text-[#140e0a]">
-                Sorry, you can&apos;t view this website yet.
+                {dict.ageGate.declinedMessage}
               </p>
             ) : (
               <>
@@ -104,10 +107,10 @@ export function AgeGate() {
                 </div>
 
                 <p className="text-[23px] font-light leading-snug text-[#140e0a]">
-                  Are you {MIN_AGE} or older?
+                  {dict.ageGate.question(MIN_AGE)}
                 </p>
                 <p className="mt-3 font-sans text-sm text-[#6f6154]">
-                  This site contains alcohol-related content.
+                  {dict.ageGate.notice}
                 </p>
 
                 <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -116,14 +119,14 @@ export function AgeGate() {
                     onClick={handleConfirm}
                     className="w-28 rounded-md border border-[#9c824f] bg-brass px-6 py-3 font-sans text-sm font-medium text-[#140e0a] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                   >
-                    Yes
+                    {dict.ageGate.yes}
                   </button>
                   <button
                     type="button"
                     onClick={() => setDeclined(true)}
                     className="w-28 rounded-md border border-[#c9beac] px-6 py-3 font-sans text-sm text-[#6f6154] transition-colors hover:border-[#a8977e] hover:text-[#140e0a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                   >
-                    No
+                    {dict.ageGate.no}
                   </button>
                 </div>
               </>

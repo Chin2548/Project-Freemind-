@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
-export function LiveTime({ className }: { className?: string }) {
+export function LiveTime({ className, locale }: { className?: string; locale: Locale }) {
+  const dict = getDictionary(locale);
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,7 +28,7 @@ export function LiveTime({ className }: { className?: string }) {
 
   return (
     <span className={className} suppressHydrationWarning>
-      BANGKOK &nbsp;{time}
+      {dict.liveTime.bangkok} &nbsp;{time}
     </span>
   );
 }

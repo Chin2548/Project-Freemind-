@@ -1,0 +1,290 @@
+// Plain TS dictionary for the public site's static UI strings.
+// No ICU/interpolation library — templated strings are plain functions.
+// Keep this flat, key -> string (or key -> function returning a string),
+// nested only by area. DB-sourced content (menu items, events, homepage
+// copy, etc.) is translated separately in `src/lib/data/*` and never lives
+// here.
+
+export const dictionary = {
+  en: {
+    nav: {
+      menu: "Menu",
+      events: "Events",
+      story: "Story",
+      findUs: "Find Us",
+      reserve: "Reserve",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      close: "Close",
+    },
+    footer: {
+      tagline: "Free your mind.",
+      explore: "Explore",
+      connect: "Connect",
+      openingHours: "Opening Hours",
+      instagram: "Instagram",
+      facebook: "Facebook",
+      tiktok: "TikTok",
+      copyright: (year: number) => `© ${year} Freemind BKK. All rights reserved.`,
+    },
+    hero: {
+      enter: "Enter",
+      scroll: "Scroll",
+      imageAlt: "Dim, warm-lit interior of Freemind BKK at night",
+    },
+    home: {
+      readFullStory: "Read the full story →",
+      seeAllEvents: "See all events →",
+      getDirections: "Get Directions",
+      reserveYourEvening: "Reserve Your Evening",
+      reserveEyebrow: "Reserve",
+      spaceImageAlt: "Dark wood interior of Freemind BKK, softly lit",
+      craftImageAlt: "Close-up of a bartender's hands preparing a cocktail",
+      nightImageAlt: "Dim ambient light in the Freemind BKK bar at night",
+      findUsPreviewImageAlt: "Entrance to Freemind BKK at night",
+    },
+    ageGate: {
+      declinedMessage: "Sorry, you can't view this website yet.",
+      question: (minAge: number) => `Are you ${minAge} or older?`,
+      notice: "This site contains alcohol-related content.",
+      yes: "Yes",
+      no: "No",
+    },
+    reservationForm: {
+      nameLabel: "Name",
+      phoneLabel: "Phone",
+      partySizeLabel: "Party Size",
+      namePlaceholder: "Full Name",
+      phonePlaceholder: "Phone Number",
+      phoneValidationMessage: "Enter a 10-digit phone number",
+      person: "Person",
+      people: "People",
+      checkingAvailability: "Checking table availability…",
+      tablesAvailable: (available: number, total: number) =>
+        `${available} of ${total} tables confirmed available at this time`,
+      noTablesYet: "No tables confirmed yet at this time — send a request and we'll reach out",
+      bookNow: "Book Now",
+      sending: "Sending…",
+      requestSentEyebrow: "Request Sent",
+      requestSentHeading: "We'll see you soon.",
+      requestSentBody:
+        "Your table request has been sent. We'll call or message you shortly to confirm.",
+      pleaseConfirmEyebrow: "Please Confirm",
+      reviewHeading: "Review Your Request",
+      reviewName: "Name",
+      reviewPhone: "Phone",
+      reviewDate: "Date",
+      reviewTime: "Time",
+      reviewPartySize: "Party Size",
+      edit: "Edit",
+      confirmAndSend: "Confirm & Send",
+    },
+    datePicker: {
+      dateLabel: "Date",
+      timeLabel: "Time",
+      monthNames: [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+      ],
+    },
+    eventArchive: {
+      all: "All",
+      nothingScheduled:
+        "Nothing scheduled yet in this category. Something is always being planned.",
+    },
+    menuBrowser: {
+      categoryReimagined: "This category is being reimagined. Check back soon.",
+    },
+    pages: {
+      menu: {
+        heading: "The Menu",
+        netPriceNote: "All prices are net — inclusive of tax and service charge.",
+      },
+      menuDetail: {
+        backToMenu: "← Back to the menu",
+        theStory: "The Story",
+        flavorProfile: "Flavor Profile",
+        bestEnjoyed: "Best Enjoyed",
+      },
+      events: {
+        eyebrow: "What's Happening",
+        headingLine1: "Music, collaborations, tastings,",
+        headingLine2: "and nights worth staying out for",
+      },
+      eventsDetail: {
+        backToEvents: "← Back to what's happening",
+        reserveYourTable: "Reserve Your Table",
+      },
+      story: {},
+      findUs: {
+        bangkokThailand: "Bangkok, Thailand",
+        openingHoursHeading: "Opening Hours",
+        address: "Address",
+        reachUs: "Reach Us",
+        open: "We're Open",
+        openOurMap: "Open Our Map",
+        imageAlt: "Freemind BKK at night",
+      },
+      reserve: {
+        eyebrow: "Get Your Experience",
+        heading: "Request a Reservation",
+      },
+    },
+    errors: {
+      loading: "Discovering the night...",
+      notFoundTitle: "This room doesn't exist.",
+      notFoundBody: "Some corners of Freemind are still being discovered. Let's get you back.",
+      returnHome: "Return Home",
+    },
+    entryScreen: {
+      enteringAfterDark: "Entering after dark...",
+    },
+    liveTime: {
+      bangkok: "BANGKOK",
+    },
+    soundToggle: {
+      on: "Sound On",
+      off: "Sound Off",
+    },
+  },
+  th: {
+    nav: {
+      menu: "เมนู",
+      events: "อีเวนต์",
+      story: "เรื่องราว",
+      findUs: "แผนที่",
+      reserve: "จองโต๊ะ",
+      openMenu: "เปิดเมนู",
+      closeMenu: "ปิดเมนู",
+      close: "ปิด",
+    },
+    footer: {
+      tagline: "ปลดปล่อยความคิด",
+      explore: "สำรวจ",
+      connect: "ติดต่อเรา",
+      openingHours: "เวลาเปิด-ปิด",
+      instagram: "Instagram",
+      facebook: "Facebook",
+      tiktok: "TikTok",
+      copyright: (year: number) => `© ${year} Freemind BKK สงวนลิขสิทธิ์`,
+    },
+    hero: {
+      enter: "เข้าสู่ร้าน",
+      scroll: "เลื่อนลง",
+      imageAlt: "ภายในร้าน Freemind BKK ยามค่ำคืนที่อบอุ่นด้วยแสงไฟสลัว",
+    },
+    home: {
+      readFullStory: "อ่านเรื่องราวทั้งหมด →",
+      seeAllEvents: "ดูอีเวนต์ทั้งหมด →",
+      getDirections: "ดูเส้นทาง",
+      reserveYourEvening: "จองค่ำคืนของคุณ",
+      reserveEyebrow: "จองโต๊ะ",
+      spaceImageAlt: "ภายในร้านไม้เข้มของ Freemind BKK ในแสงไฟนวล",
+      craftImageAlt: "ภาพใกล้มือบาร์เทนเดอร์กำลังปรุงค็อกเทล",
+      nightImageAlt: "แสงไฟสลัวภายในบาร์ Freemind BKK ยามค่ำคืน",
+      findUsPreviewImageAlt: "ทางเข้าร้าน Freemind BKK ยามค่ำคืน",
+    },
+    ageGate: {
+      declinedMessage: "ขออภัย คุณยังไม่สามารถเข้าชมเว็บไซต์นี้ได้",
+      question: (minAge: number) => `คุณอายุ ${minAge} ปีขึ้นไปหรือไม่?`,
+      notice: "เว็บไซต์นี้มีเนื้อหาเกี่ยวกับเครื่องดื่มแอลกอฮอล์",
+      yes: "ใช่",
+      no: "ไม่ใช่",
+    },
+    reservationForm: {
+      nameLabel: "ชื่อ",
+      phoneLabel: "โทรศัพท์",
+      partySizeLabel: "จำนวนคน",
+      namePlaceholder: "ชื่อ-นามสกุล",
+      phonePlaceholder: "หมายเลขโทรศัพท์",
+      phoneValidationMessage: "กรุณากรอกหมายเลขโทรศัพท์ 10 หลัก",
+      person: "คน",
+      people: "คน",
+      checkingAvailability: "กำลังตรวจสอบโต๊ะว่าง…",
+      tablesAvailable: (available: number, total: number) =>
+        `ยืนยันโต๊ะว่างแล้ว ${available} จาก ${total} โต๊ะในช่วงเวลานี้`,
+      noTablesYet: "ยังไม่มีโต๊ะยืนยันในช่วงเวลานี้ — ส่งคำขอมา แล้วเราจะติดต่อกลับ",
+      bookNow: "จองเลย",
+      sending: "กำลังส่ง…",
+      requestSentEyebrow: "ส่งคำขอแล้ว",
+      requestSentHeading: "แล้วพบกันเร็ว ๆ นี้",
+      requestSentBody:
+        "คำขอจองโต๊ะของคุณถูกส่งแล้ว เราจะติดต่อกลับทางโทรศัพท์หรือข้อความเพื่อยืนยันในไม่ช้า",
+      pleaseConfirmEyebrow: "กรุณายืนยัน",
+      reviewHeading: "ตรวจสอบคำขอของคุณ",
+      reviewName: "ชื่อ",
+      reviewPhone: "โทรศัพท์",
+      reviewDate: "วันที่",
+      reviewTime: "เวลา",
+      reviewPartySize: "จำนวนคน",
+      edit: "แก้ไข",
+      confirmAndSend: "ยืนยันและส่ง",
+    },
+    datePicker: {
+      dateLabel: "วันที่",
+      timeLabel: "เวลา",
+      monthNames: [
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
+      ],
+    },
+    eventArchive: {
+      all: "ทั้งหมด",
+      nothingScheduled: "ยังไม่มีกำหนดการในหมวดนี้ แต่เรามีอะไรดี ๆ อยู่ระหว่างวางแผนเสมอ",
+    },
+    menuBrowser: {
+      categoryReimagined: "หมวดนี้กำลังได้รับการปรับปรุงใหม่ แวะมาดูอีกครั้งเร็ว ๆ นี้",
+    },
+    pages: {
+      menu: {
+        heading: "เมนู",
+        netPriceNote: "ราคาทั้งหมดรวมภาษีและค่าบริการแล้ว",
+      },
+      menuDetail: {
+        backToMenu: "← กลับไปที่เมนู",
+        theStory: "เรื่องราว",
+        flavorProfile: "รสชาติ",
+        bestEnjoyed: "ดื่มดีที่สุดเมื่อ",
+      },
+      events: {
+        eyebrow: "กำลังเกิดขึ้น",
+        headingLine1: "ดนตรี ความร่วมมือ และค่ำคืนชิมรส",
+        headingLine2: "ที่คุ้มค่าทุกนาทีที่ออกมาใช้ชีวิตยามค่ำคืน",
+      },
+      eventsDetail: {
+        backToEvents: "← กลับไปที่หน้าอีเวนต์",
+        reserveYourTable: "จองโต๊ะของคุณ",
+      },
+      story: {},
+      findUs: {
+        bangkokThailand: "กรุงเทพมหานคร ประเทศไทย",
+        openingHoursHeading: "เวลาเปิด-ปิด",
+        address: "ที่อยู่",
+        reachUs: "ติดต่อเรา",
+        open: "เปิดให้บริการ",
+        openOurMap: "เปิดแผนที่",
+        imageAlt: "ร้าน Freemind BKK ยามค่ำคืน",
+      },
+      reserve: {
+        eyebrow: "จองประสบการณ์ของคุณ",
+        heading: "ขอจองโต๊ะ",
+      },
+    },
+    errors: {
+      loading: "กำลังค้นหาค่ำคืน...",
+      notFoundTitle: "ไม่พบห้องนี้",
+      notFoundBody: "บางมุมของ Freemind ยังรอการค้นพบ ให้เรานำคุณกลับไป",
+      returnHome: "กลับหน้าแรก",
+    },
+    entryScreen: {
+      enteringAfterDark: "กำลังเข้าสู่ค่ำคืน...",
+    },
+    liveTime: {
+      bangkok: "กรุงเทพฯ",
+    },
+    soundToggle: {
+      on: "เสียงเปิด",
+      off: "เสียงปิด",
+    },
+  },
+};

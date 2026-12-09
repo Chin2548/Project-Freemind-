@@ -7,9 +7,9 @@ export default async function AdminMediaPage() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl text-ivory">Media</h1>
+      <h1 className="font-serif text-3xl text-ivory">รูปภาพ</h1>
       <p className="mt-2 max-w-md font-sans text-sm text-taupe">
-        Upload photography here, then copy the URL into a menu item or event.
+        อัปโหลดรูปที่นี่ แล้วคัดลอกลิงก์ไปใส่ในเมนูหรืออีเวนต์
       </p>
 
       <div className="mt-8">

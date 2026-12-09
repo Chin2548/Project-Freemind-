@@ -1,9 +1,12 @@
 import Image from "next/image";
 import { ReservationButton } from "@/components/ReservationButton";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { HomepageContent } from "@/lib/types";
 
-export function ReservationCTA({ content }: { content: HomepageContent }) {
+export function ReservationCTA({ content, locale }: { content: HomepageContent; locale: Locale }) {
+  const dict = getDictionary(locale);
   return (
     <section className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-obsidian py-24">
       <Image
@@ -17,7 +20,7 @@ export function ReservationCTA({ content }: { content: HomepageContent }) {
       <div className="relative z-10 mx-auto max-w-[1600px] px-6 text-center md:px-10">
         <RevealOnScroll>
           <p className="font-sans text-xs uppercase tracking-[0.32em] text-brass">
-            Reserve
+            {dict.home.reserveEyebrow}
           </p>
         </RevealOnScroll>
         <RevealOnScroll delay={0.1}>
@@ -28,7 +31,7 @@ export function ReservationCTA({ content }: { content: HomepageContent }) {
         <RevealOnScroll delay={0.2}>
           <div className="mt-10 flex justify-center">
             <ReservationButton href="/reserve">
-              Reserve Your Evening
+              {dict.home.reserveYourEvening}
             </ReservationButton>
           </div>
         </RevealOnScroll>

@@ -14,12 +14,18 @@ export async function updateStoryContent(
   const titles = formData.getAll("section_title") as string[];
   const bodies = formData.getAll("section_body") as string[];
   const images = formData.getAll("section_image") as string[];
+  const labelsTh = formData.getAll("section_label_th") as string[];
+  const titlesTh = formData.getAll("section_title_th") as string[];
+  const bodiesTh = formData.getAll("section_body_th") as string[];
 
   const sections: StorySectionContent[] = labels
     .map((label, i) => ({
       label: label.trim(),
+      labelTh: (labelsTh[i] ?? "").trim(),
       title: (titles[i] ?? "").trim(),
+      titleTh: (titlesTh[i] ?? "").trim(),
       body: (bodies[i] ?? "").trim(),
+      bodyTh: (bodiesTh[i] ?? "").trim(),
       image: (images[i] ?? "").trim(),
       // Checkboxes only submit a value when checked, so each row's box is
       // named with its index to line it up with the getAll()-ordered fields
@@ -31,8 +37,11 @@ export async function updateStoryContent(
 
   const payload = {
     eyebrow: String(formData.get("eyebrow") ?? ""),
+    eyebrow_th: String(formData.get("eyebrow_th") ?? ""),
     headline_line1: String(formData.get("headline_line1") ?? ""),
+    headline_line1_th: String(formData.get("headline_line1_th") ?? ""),
     headline_line2: String(formData.get("headline_line2") ?? ""),
+    headline_line2_th: String(formData.get("headline_line2_th") ?? ""),
     sections,
   };
 

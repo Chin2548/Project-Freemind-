@@ -4,14 +4,19 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { BarEvent, EventCategoryDef } from "@/lib/types";
 import { formatEventDate } from "@/lib/utils";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
 export function EventArchive({
   events,
   categories,
+  locale,
 }: {
   events: BarEvent[];
   categories: EventCategoryDef[];
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const labelFor = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
 
@@ -25,13 +30,14 @@ export function EventArchive({
 
   const grouped = useMemo(() => {
     const map = new Map<string, BarEvent[]>();
+    const intlLocale = locale === "th" ? "th-TH" : "en-US";
     for (const event of filtered) {
       const d = new Date(`${event.date}T00:00:00`);
-      const key = d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      const key = d.toLocaleDateString(intlLocale, { month: "long", year: "numeric" });
       map.set(key, [...(map.get(key) ?? []), event]);
     }
     return Array.from(map.entries());
-  }, [filtered]);
+  }, [filtered, locale]);
 
   const availableCategories = categories.filter((c) => events.some((e) => e.category === c.id));
 
@@ -44,7 +50,7 @@ export function EventArchive({
             activeCategory === "all" ? "text-ivory" : "text-taupe hover:text-cream"
           }`}
         >
-          All
+          {dict.eventArchive.all}
         </button>
         {availableCategories.map((cat) => (
           <button
@@ -62,8 +68,7 @@ export function EventArchive({
       <div className="mt-6">
         {grouped.length === 0 && (
           <p className="py-12 font-serif italic text-taupe">
-            Nothing scheduled yet in this category. Something is always
-            being planned.
+            {dict.eventArchive.nothingScheduled}
           </p>
         )}
         {grouped.map(([month, monthEvents]) => (
@@ -73,7 +78,7 @@ export function EventArchive({
             </p>
             <div className="mt-5 flex flex-col divide-y divide-walnut/40 border-t border-walnut/40">
               {monthEvents.map((event) => {
-                const d = formatEventDate(event.date);
+                const d = formatEventDate(event.date, locale);
                 return (
                   <Link
                     key={event.id}

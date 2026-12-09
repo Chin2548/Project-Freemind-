@@ -1,16 +1,19 @@
 import { ImageReveal } from "@/components/ImageReveal";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SectionLabel } from "@/components/SectionLabel";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { HomepageContent } from "@/lib/types";
 
-export function TheCraft({ content }: { content: HomepageContent }) {
+export function TheCraft({ content, locale }: { content: HomepageContent; locale: Locale }) {
+  const dict = getDictionary(locale);
   return (
     <section className="relative bg-obsidian py-24 md:py-36">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 px-6 md:grid-cols-12 md:gap-8 md:px-10">
         <div className="md:col-span-6 md:col-start-1">
           <ImageReveal
             src={content.craftImageUrl}
-            alt="Close-up of a bartender's hands preparing a cocktail"
+            alt={dict.home.craftImageAlt}
             className="aspect-[4/5] w-full"
           />
         </div>

@@ -12,13 +12,13 @@ export default async function EditEventPage({
   const { id } = await params;
   const [event, categories] = await Promise.all([
     getEventByIdAdmin(id),
-    getEventCategories(),
+    getEventCategories("th"),
   ]);
   if (!event) notFound();
 
   return (
     <div>
-      <h1 className="font-serif text-3xl text-ivory">Edit {event.title}</h1>
+      <h1 className="font-serif text-3xl text-ivory">แก้ไข {event.title}</h1>
       <div className="mt-10">
         <EventForm action={updateEvent.bind(null, id)} event={event} categories={categories} />
       </div>

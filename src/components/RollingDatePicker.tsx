@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { RollingColumn } from "./RollingColumn";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
-const MONTH_NAMES = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
 const MONTH_INDICES = Array.from({ length: 12 }, (_, i) => i);
 
 function pad2(n: number) {
@@ -27,12 +25,16 @@ export function RollingDatePicker({
   defaultDate,
   minDate,
   onChange,
+  locale,
 }: {
   name: string;
   defaultDate: string;
   minDate: string;
   onChange?: (value: string) => void;
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
+  const MONTH_NAMES = dict.datePicker.monthNames;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -102,7 +104,7 @@ export function RollingDatePicker({
   return (
     <div ref={rootRef} className="relative">
       <label className="sr-only" htmlFor={`${name}_button`}>
-        Date
+        {dict.datePicker.dateLabel}
       </label>
       <input type="hidden" name={name} value={value} />
       <button

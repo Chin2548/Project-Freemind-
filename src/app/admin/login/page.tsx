@@ -16,13 +16,13 @@ export default function AdminLoginPage() {
           FREEMIND <span className="text-brass">BKK</span>
         </p>
         <p className="mt-2 font-sans text-xs uppercase tracking-[0.24em] text-taupe">
-          Admin
+          แอดมิน
         </p>
 
         <form action={formAction} className="mt-10 flex flex-col gap-5">
           <div>
             <label className="font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">
-              Email
+              อีเมล
             </label>
             <input
               type="email"
@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
           </div>
           <div>
             <label className="font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">
-              Password
+              รหัสผ่าน
             </label>
             <input
               type="password"
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
             disabled={pending}
             className="mt-4 border border-brass/60 py-3 font-sans text-xs uppercase tracking-[0.24em] text-ivory transition-colors hover:bg-brass/10 disabled:opacity-50"
           >
-            {pending ? "Signing In…" : "Sign In"}
+            {pending ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
           </button>
         </form>
       </div>

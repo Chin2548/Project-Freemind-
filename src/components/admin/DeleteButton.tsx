@@ -2,7 +2,7 @@
 
 export function DeleteButton({
   action,
-  confirmMessage = "Delete this? This can't be undone.",
+  confirmMessage = "ลบรายการนี้? การลบจะย้อนกลับไม่ได้",
 }: {
   action: () => void;
   confirmMessage?: string;
@@ -18,7 +18,7 @@ export function DeleteButton({
         type="submit"
         className="font-sans text-[11px] uppercase tracking-[0.18em] text-taupe transition-colors hover:text-[#a5433a]"
       >
-        Delete
+        ลบ
       </button>
     </form>
   );

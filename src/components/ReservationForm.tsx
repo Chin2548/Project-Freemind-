@@ -9,6 +9,8 @@ import {
 import { getBusinessHours } from "@/lib/business-hours";
 import { RollingDatePicker } from "@/components/RollingDatePicker";
 import { RollingTimePicker } from "@/components/RollingTimePicker";
+import { getDictionary, type Dictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 import type { OpeningHoursEntry } from "@/lib/types";
 
 const boxClass =
@@ -32,9 +34,11 @@ interface ReviewData {
   partySize: string;
 }
 
-function formatReviewDate(iso: string) {
+function formatReviewDate(iso: string, locale: Locale) {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+  // Thai locale renders Buddhist-era years (e.g. 2569) via Intl by default —
+  // that's the desired behavior here, no extra handling needed.
+  return new Date(y, m - 1, d).toLocaleDateString(locale === "th" ? "th-TH" : "en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -50,7 +54,7 @@ function ReviewRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function PartySizeField() {
+function PartySizeField({ dict }: { dict: Dictionary }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(1);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,7 +72,7 @@ function PartySizeField() {
   return (
     <div ref={rootRef} className="relative">
       <label className="sr-only" htmlFor="party_size_button">
-        Party Size
+        {dict.reservationForm.partySizeLabel}
       </label>
       <input type="hidden" name="party_size" value={value} />
       <button
@@ -78,7 +82,7 @@ function PartySizeField() {
         className={`${boxClass} text-left`}
       >
         <span className="font-sans tabular-nums">{value}</span>{" "}
-        {value === 1 ? "Person" : "People"}
+        {value === 1 ? dict.reservationForm.person : dict.reservationForm.people}
       </button>
 
       {open && (
@@ -94,7 +98,7 @@ function PartySizeField() {
                 className="block w-full px-5 py-2.5 text-left text-base text-[#1a1512] transition-colors hover:bg-[#e9e2d6]"
               >
                 <span className="font-sans tabular-nums">{n}</span>{" "}
-                {n === 1 ? "Person" : "People"}
+                {n === 1 ? dict.reservationForm.person : dict.reservationForm.people}
               </button>
             </li>
           ))}
@@ -107,10 +111,13 @@ function PartySizeField() {
 export function ReservationForm({
   today,
   openingHours,
+  locale,
 }: {
   today: string;
   openingHours: OpeningHoursEntry[];
+  locale: Locale;
 }) {
+  const dict = getDictionary(locale);
   const [state, formAction, pending] = useActionState(createReservation, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const [review, setReview] = useState<ReviewData | null>(null);
@@ -151,14 +158,13 @@ export function ReservationForm({
     return (
       <div className="border border-[#c9beac] bg-white/40 px-6 py-10 text-center">
         <p className="font-sans text-xs uppercase tracking-[0.28em] text-[#b4976a]">
-          Request Sent
+          {dict.reservationForm.requestSentEyebrow}
         </p>
         <h2 className="mt-4 text-3xl uppercase text-[#1a1512]">
-          We&apos;ll see you soon.
+          {dict.reservationForm.requestSentHeading}
         </h2>
         <p className="mx-auto mt-4 max-w-sm font-sans text-sm leading-relaxed text-[#6b6055]">
-          Your table request has been sent. We&apos;ll call or message you
-          shortly to confirm.
+          {dict.reservationForm.requestSentBody}
         </p>
       </div>
     );
@@ -168,13 +174,14 @@ export function ReservationForm({
     <>
     <form ref={formRef} action={formAction} className="flex flex-col items-center gap-4">
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
-        <PartySizeField />
+        <PartySizeField dict={dict} />
 
         <RollingDatePicker
           name="date"
           defaultDate={today}
           minDate={today}
           onChange={setSelectedDate}
+          locale={locale}
         />
 
         <RollingTimePicker
@@ -183,6 +190,7 @@ export function ReservationForm({
           minTime={businessHours.open}
           maxTime={businessHours.close}
           onChange={setSelectedTime}
+          locale={locale}
         />
       </div>
 
@@ -201,29 +209,29 @@ export function ReservationForm({
         </div>
         <p className="font-sans text-xs text-[#6b6055]">
           {availableTables === null
-            ? "Checking table availability…"
+            ? dict.reservationForm.checkingAvailability
             : availableTables > 0
-              ? `${availableTables} of ${TOTAL_TABLES} tables confirmed available at this time`
-              : "No tables confirmed yet at this time — send a request and we'll reach out"}
+              ? dict.reservationForm.tablesAvailable(availableTables, TOTAL_TABLES)
+              : dict.reservationForm.noTablesYet}
         </p>
       </div>
 
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="sr-only" htmlFor="name">
-            Name
+            {dict.reservationForm.nameLabel}
           </label>
           <input
             id="name"
             name="name"
             required
-            placeholder="Full Name"
+            placeholder={dict.reservationForm.namePlaceholder}
             className={`${boxClass} placeholder:text-[#8a8072]`}
           />
         </div>
         <div>
           <label className="sr-only" htmlFor="phone">
-            Phone
+            {dict.reservationForm.phoneLabel}
           </label>
           <input
             id="phone"
@@ -231,8 +239,8 @@ export function ReservationForm({
             type="tel"
             required
             pattern="\d{10}"
-            title="Enter a 10-digit phone number"
-            placeholder="Phone Number"
+            title={dict.reservationForm.phoneValidationMessage}
+            placeholder={dict.reservationForm.phonePlaceholder}
             onChange={(e) => {
               e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
             }}
@@ -250,7 +258,7 @@ export function ReservationForm({
         className="mt-6 bg-[#b4976a] px-10 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
         style={{ clipPath: "polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px)" }}
       >
-        {pending ? "Sending…" : "Book Now"}
+        {pending ? dict.reservationForm.sending : dict.reservationForm.bookNow}
       </button>
     </form>
 
@@ -258,17 +266,24 @@ export function ReservationForm({
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
         <div className="w-full max-w-sm border border-[#c9beac] bg-[#f6f2ec] p-6">
           <p className="font-sans text-xs uppercase tracking-[0.28em] text-[#b4976a]">
-            Please Confirm
+            {dict.reservationForm.pleaseConfirmEyebrow}
           </p>
-          <h2 className="mt-2 text-2xl uppercase text-[#1a1512]">Review Your Request</h2>
+          <h2 className="mt-2 text-2xl uppercase text-[#1a1512]">
+            {dict.reservationForm.reviewHeading}
+          </h2>
           <dl className="mt-6 flex flex-col gap-3">
-            <ReviewRow label="Name" value={review.name} />
-            <ReviewRow label="Phone" value={review.phone} />
-            <ReviewRow label="Date" value={formatReviewDate(review.date)} />
-            <ReviewRow label="Time" value={review.time} />
+            <ReviewRow label={dict.reservationForm.reviewName} value={review.name} />
+            <ReviewRow label={dict.reservationForm.reviewPhone} value={review.phone} />
             <ReviewRow
-              label="Party Size"
-              value={`${review.partySize} ${review.partySize === "1" ? "Person" : "People"}`}
+              label={dict.reservationForm.reviewDate}
+              value={formatReviewDate(review.date, locale)}
+            />
+            <ReviewRow label={dict.reservationForm.reviewTime} value={review.time} />
+            <ReviewRow
+              label={dict.reservationForm.reviewPartySize}
+              value={`${review.partySize} ${
+                review.partySize === "1" ? dict.reservationForm.person : dict.reservationForm.people
+              }`}
             />
           </dl>
           <div className="mt-8 flex gap-3">
@@ -277,14 +292,14 @@ export function ReservationForm({
               onClick={() => setReview(null)}
               className="flex-1 border border-[#c9beac] px-5 py-3 font-sans text-sm uppercase tracking-[0.12em] text-[#1a1512] transition-colors hover:bg-[#e9e2d6]"
             >
-              Edit
+              {dict.reservationForm.edit}
             </button>
             <button
               type="button"
               onClick={handleConfirm}
               className="flex-1 bg-[#b4976a] px-5 py-3 font-sans text-sm uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90"
             >
-              Confirm &amp; Send
+              {dict.reservationForm.confirmAndSend}
             </button>
           </div>
         </div>

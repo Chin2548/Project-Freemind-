@@ -3,8 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useScrollLock } from "@/lib/useScrollLock";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import type { Locale } from "@/lib/locale";
 
-export function EntryScreen() {
+export function EntryScreen({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -44,7 +47,7 @@ export function EntryScreen() {
             transition={{ duration: 1, delay: 0.5 }}
             className="mt-4 font-sans text-[10px] uppercase tracking-[0.32em] text-taupe"
           >
-            Entering after dark...
+            {dict.entryScreen.enteringAfterDark}
           </motion.p>
         </motion.div>
       )}

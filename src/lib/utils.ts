@@ -1,17 +1,21 @@
 import { clsx, type ClassValue } from "clsx";
+import type { Locale } from "@/lib/locale";
 
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
-export function formatEventDate(dateStr: string) {
+export function formatEventDate(dateStr: string, locale: Locale = "en") {
   const date = new Date(`${dateStr}T00:00:00`);
+  // Thai locale renders Buddhist-era years (e.g. 2569) via Intl by default —
+  // that's the desired behavior here, no extra handling needed.
+  const intlLocale = locale === "th" ? "th-TH" : "en-US";
   return {
-    day: date.toLocaleDateString("en-US", { day: "2-digit" }),
-    weekday: date.toLocaleDateString("en-US", { weekday: "long" }).toUpperCase(),
-    month: date.toLocaleDateString("en-US", { month: "long" }).toUpperCase(),
-    year: date.toLocaleDateString("en-US", { year: "numeric" }),
-    full: date.toLocaleDateString("en-US", {
+    day: date.toLocaleDateString(intlLocale, { day: "2-digit" }),
+    weekday: date.toLocaleDateString(intlLocale, { weekday: "long" }).toUpperCase(),
+    month: date.toLocaleDateString(intlLocale, { month: "long" }).toUpperCase(),
+    year: date.toLocaleDateString(intlLocale, { year: "numeric" }),
+    full: date.toLocaleDateString(intlLocale, {
       weekday: "long",
       day: "numeric",
       month: "long",
