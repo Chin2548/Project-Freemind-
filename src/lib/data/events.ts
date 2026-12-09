@@ -20,13 +20,19 @@ interface EventRow {
   updated_at: string;
 }
 
+// Postgres `time` columns come back as "HH:MM:SS" — trimmed to "HH:MM" to
+// match the BarEvent contract and keep seconds off the page everywhere.
+function toHHMM(time: string) {
+  return time.slice(0, 5);
+}
+
 function mapRow(row: EventRow): BarEvent {
   return {
     id: row.id,
     title: row.title,
     date: row.date,
-    startTime: row.start_time,
-    endTime: row.end_time,
+    startTime: toHHMM(row.start_time),
+    endTime: toHHMM(row.end_time),
     category: row.category as BarEvent["category"],
     description: row.description,
     imageUrl: row.image_url,
